@@ -1,6 +1,6 @@
-# Clinic Website
+# Westwood Website
 
-Website for the clinic. Static HTML/CSS/JS to start; swap in a framework later if needed.
+Website for Westwood. Static HTML/CSS/JS to start; swap in a framework later if needed.
 
 ## Structure
 - `index.html` – home page
