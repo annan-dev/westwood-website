@@ -13,11 +13,12 @@ attribution is not required. Cropped and resized for the site.
 | `skin-treatments-*` | https://burst.shopify.com/photos/woman-holds-her-hand-to-her-cheek | Farah |
 | `physiotherapy-*` | https://burst.shopify.com/photos/exercise-stretching | Burst |
 | `partnerships-event-*` | https://burst.shopify.com/photos/crowd-participating-at-event | Brodie |
-
-## From the clinic's previous website
-
-`cervical-screening-*`, `mammogram-*`, `colon-cancer-screening-*`, `vaccinations-*`:
-uploaded by the clinic to its Wix site. Confirm the clinic holds the rights to these.
+| `cervical-screening-*` | https://burst.shopify.com/photos/patient-receives-some-good-news | Burst |
+| `mammogram-*` | https://burst.shopify.com/photos/doctor-and-nurse-examine-x-rays | Burst |
+| `colon-cancer-screening-*` | https://burst.shopify.com/photos/doctor-collects-sample | Burst |
+| `pregnancy-parenting-*` | https://burst.shopify.com/photos/mother-and-father-smiling-down-on-their-newborn-baby | Burst |
+| `palliative-care-*` | https://burst.shopify.com/photos/nurse-helping-patient | Burst |
+| `vaccinations-*` | https://burst.shopify.com/photos/person-wearing-white-gloves-prepares-a-needle | Burst |
 
 ## Made for this site
 
