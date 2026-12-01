@@ -34,6 +34,12 @@ h2{font-size:40px;color:var(--forest);margin-bottom:16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--tan);padding:20px}
 .card h3{font-size:25px;color:var(--teal);margin-bottom:8px}
+.seo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.seo .card h3{font-size:22px}
+.seo ul{margin:0;padding-left:18px;font-size:14px}.seo li{margin-bottom:4px}
+code{background:var(--sand);padding:1px 5px;font-size:13px}
+pre{background:var(--deep);color:var(--mint);padding:16px;overflow:auto;font-size:12px;line-height:1.5}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}th,td{border:1px solid var(--tan);padding:8px;text-align:left}th{background:var(--sand)}
 footer{margin-top:48px;color:var(--grey);font-size:13px}
 </style>
 </head>
@@ -93,6 +99,107 @@ footer{margin-top:48px;color:var(--grey);font-size:13px}
 <p><b>Westwood Medical Clinic (Richmond)</b> · Unit 135 – 8120 Cook Road, Richmond, BC V6Y 1T9<br>
 Mon–Fri 9:00 am – 4:00 pm, by appointment only · Tel 604-330-2095 · Fax 604-687-0769 · info@westwoodmedicalgroup.com<br>
 Physio: 604-499-7476 · westwoodphysio@gmail.com</p></section>
+<section><h2>SEO guidelines</h2>
+<p>Goal: rank first for local searches in Richmond, BC (e.g. “family doctor Richmond BC”, “walk-in clinic Cook Road”, “physiotherapy Richmond”, “Botox Richmond”) and win rich results. These rules apply to every page and design decision.</p>
+<div class="seo">
+<div class="card"><h3>1. Technical foundation</h3><ul>
+<li>Static, server-rendered HTML: all content readable without JavaScript (the old Wix site is JS-heavy).</li>
+<li>HTTPS only; one canonical host (<code>www</code> vs apex) with 301 redirect.</li>
+<li><code>sitemap.xml</code>, <code>robots.txt</code>, self-referencing <code>&lt;link rel="canonical"&gt;</code> on every page.</li>
+<li>Clean lowercase hyphenated URLs, max 3 levels deep.</li>
+<li>301-redirect every old Wix URL to its new equivalent to keep existing rankings.</li>
+<li>Custom 404 page linking to main sections.</li>
+</ul></div>
+<div class="card"><h3>2. Performance (Core Web Vitals)</h3><ul>
+<li>Targets: LCP &lt; 2.0s, CLS &lt; 0.05, INP &lt; 150ms; Lighthouse ≥ 95 on all four categories.</li>
+<li>Self-host Rozha One and the body font as WOFF2, subset to Latin, <code>font-display: swap</code>, preload the heading font.</li>
+<li>Images: WebP/AVIF with JPEG fallback, explicit <code>width</code>/<code>height</code>, <code>srcset</code>, lazy-load below the fold, hero image preloaded.</li>
+<li>Inline critical CSS; one small stylesheet; no render-blocking third-party scripts.</li>
+<li>Booking widgets (Ava, Jane) load only on interaction or on the booking pages.</li>
+</ul></div>
+<div class="card"><h3>3. Page structure</h3><ul>
+<li>Exactly one <code>&lt;h1&gt;</code> per page containing the primary keyword + “Richmond”; logical h2/h3 below.</li>
+<li>Unique <code>&lt;title&gt;</code> (≤ 60 chars) and meta description (≤ 155 chars) per page, pattern: <code>Service | Westwood Medical Clinic, Richmond BC</code>.</li>
+<li>Semantic landmarks: <code>header, nav, main, section, footer</code>.</li>
+<li>Descriptive anchor text; every page reachable in ≤ 3 clicks; breadcrumb on inner pages.</li>
+<li>Click-to-call <code>tel:</code> and click-to-email links; address wrapped in <code>&lt;address&gt;</code>.</li>
+</ul></div>
+<div class="card"><h3>4. Local SEO</h3><ul>
+<li>NAP (name, address, phone) identical everywhere: <b>Westwood Medical Clinic, Unit 135 – 8120 Cook Road, Richmond, BC V6Y 1T9, 604-330-2095</b>.</li>
+<li>NAP and hours in the footer of every page, as text (never an image).</li>
+<li>Embedded Google Map and directions on Contact; link the Google Business Profile.</li>
+<li>Mention neighbourhood and nearby landmarks naturally (Richmond, Cook Road, Lansdowne area) — no keyword stuffing.</li>
+<li>Keep Google Business Profile, hours and closure dates in sync with the site.</li>
+</ul></div>
+<div class="card"><h3>5. Structured data (JSON-LD)</h3><ul>
+<li><code>MedicalClinic</code> (+ <code>LocalBusiness</code>) on all pages: name, address, geo, phone, hours, logo, <code>sameAs</code>.</li>
+<li><code>MedicalBusiness</code>/<code>Physiotherapy</code> and <code>MedicalProcedure</code> data on service pages.</li>
+<li><code>FAQPage</code> on policies and registration; <code>BreadcrumbList</code> on inner pages.</li>
+<li>Clinic closures via <code>specialOpeningHoursSpecification</code>.</li>
+<li>Validate every release with Google Rich Results Test.</li>
+</ul></div>
+<div class="card"><h3>6. Content strategy</h3><ul>
+<li>One dedicated page per service: Family Medicine, Walk-In, Skin Treatments / Botox, Physiotherapy, Physician Recruitment, Fees, Policies, Contact.</li>
+<li>500+ words of original, plain-language copy per service page, answering real patient questions.</li>
+<li>Fees and policies as real HTML text/tables, not PDFs or images. Keep the registration form PDF as a download only.</li>
+<li>Show clearly that new-patient intake is closed and waitlist-only so intent matches, without removing the page from the index.</li>
+<li>Follow BC College of Physicians and Surgeons advertising rules: no testimonials, guarantees or unverifiable claims.</li>
+<li>Show “Last reviewed” dates on health content.</li>
+</ul></div>
+<div class="card"><h3>7. Social &amp; sharing</h3><ul>
+<li>Open Graph and Twitter Card tags with a 1200×630 branded image (teal/cream, Rozha One title).</li>
+<li><code>theme-color</code> <code>#3d768a</code>, favicon set and web manifest.</li>
+</ul></div>
+<div class="card"><h3>8. Accessibility (ranks and serves)</h3><ul>
+<li>Descriptive <code>alt</code> text on every image; decorative images get <code>alt=""</code>.</li>
+<li>Contrast: teal <code>#3d768a</code> on cream is ≈ 4.7:1 (passes AA for body text); never use sand/tan for text.</li>
+<li>Visible focus states, skip-to-content link, 44px minimum tap targets, <code>lang="en"</code>.</li>
+<li>Mobile-first: body text ≥ 16px, no horizontal scroll at 320px.</li>
+</ul></div>
+</div>
+
+<h3 style="margin:32px 0 12px;font-size:25px;color:var(--teal)">Planned URL map</h3>
+<table>
+<tr><th>Page</th><th>URL</th><th>Primary keyword</th></tr>
+<tr><td>Home</td><td><code>/</code></td><td>family doctor Richmond BC</td></tr>
+<tr><td>Walk-in &amp; appointments</td><td><code>/walk-in-clinic-richmond</code></td><td>walk-in clinic Richmond</td></tr>
+<tr><td>Skin treatments</td><td><code>/skin-treatments</code></td><td>Botox Richmond BC</td></tr>
+<tr><td>Physiotherapy</td><td><code>/physiotherapy</code></td><td>physiotherapy Richmond BC</td></tr>
+<tr><td>New patient registration</td><td><code>/new-patients</code></td><td>new patient family doctor Richmond</td></tr>
+<tr><td>Clinic policies</td><td><code>/clinic-policies</code></td><td>clinic policies</td></tr>
+<tr><td>Fees</td><td><code>/fees</code></td><td>doctor’s note cost BC / uninsured services fees</td></tr>
+<tr><td>Join our team</td><td><code>/careers</code></td><td>locum physician Richmond BC</td></tr>
+<tr><td>Resources</td><td><code>/resources</code></td><td>cervical screening / mammogram BC</td></tr>
+<tr><td>Contact</td><td><code>/contact</code></td><td>Westwood Medical Clinic Richmond</td></tr>
+</table>
+
+<h3 style="margin:32px 0 12px;font-size:25px;color:var(--teal)">Head template</h3>
+<pre>&lt;title&gt;Family Doctor in Richmond BC | Westwood Medical Clinic&lt;/title&gt;
+&lt;meta name="description" content="Comprehensive, compassionate family care on Cook Road, Richmond BC. Mon–Fri 9–4. Call 604-330-2095."&gt;
+&lt;link rel="canonical" href="https://www.westwoodmedicalgroup.com/"&gt;
+&lt;meta property="og:title" content="Westwood Medical Clinic – Richmond, BC"&gt;
+&lt;meta property="og:image" content="/images/og-1200x630.jpg"&gt;
+&lt;meta name="theme-color" content="#3d768a"&gt;
+&lt;script type="application/ld+json"&gt;
+{"@context":"https://schema.org","@type":"MedicalClinic","name":"Westwood Medical Clinic",
+ "telephone":"+1-604-330-2095","email":"info@westwoodmedicalgroup.com",
+ "address":{"@type":"PostalAddress","streetAddress":"Unit 135 - 8120 Cook Road",
+  "addressLocality":"Richmond","addressRegion":"BC","postalCode":"V6Y 1T9","addressCountry":"CA"},
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification",
+  "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"16:00"}]}
+&lt;/script&gt;</pre>
+
+<h3 style="margin:32px 0 12px;font-size:25px;color:var(--teal)">Design rules driven by SEO</h3>
+<ul style="font-size:14px">
+<li>Headings use Rozha One at real heading tags only — never style a <code>&lt;div&gt;</code> as a heading.</li>
+<li>No text baked into images (logo excepted, with alt text). Hero copy is live HTML text over the image.</li>
+<li>Prefer cream/sand text-friendly backgrounds; keep teal buttons as real <code>&lt;a&gt;</code>/<code>&lt;button&gt;</code> with descriptive labels (“Book an appointment”, not “Click here”).</li>
+<li>No pop-ups or interstitials that cover content on mobile.</li>
+<li>Only keep a Google Analytics/Search Console setup with consent-friendly, privacy-respecting configuration; never send any patient information to third parties.</li>
+</ul>
+<p style="font-size:14px;color:var(--grey)">Caveat: no one can guarantee rankings. These practices maximise eligibility; results depend on competition, reviews, backlinks and ongoing content.</p>
+</section>
+
 <footer>Source: westwoodmedicalgroup.com (fetched 2026-12-01). Footer content of the old site was not captured.</footer>
 </div>
 </body>
