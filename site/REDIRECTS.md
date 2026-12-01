@@ -12,9 +12,9 @@ Static hosting cannot issue redirects itself; set these at the host or DNS provi
 | Old URL (Wix) | New URL |
 | --- | --- |
 | `http://westwoodmedicalgroup.com/*` (no www, or http) | `https://www.westwoodmedicalgroup.com/*` |
-| `/book-a-session` | `/family-medicine/` |
-| `/service-page/family-practice-appointment` | `/family-medicine/` |
-| `/service-page/urgent-care-visit` | `/family-medicine/#walk-in` |
+| `/book-a-session` | `/services/` |
+| `/service-page/family-practice-appointment` | `/services/family-medicine/` |
+| `/service-page/urgent-care-visit` | `/services/family-medicine/#walk-in` |
 | `/service-page/new-patient-registration` | `/new-patients/` |
 | `/_files/ugd/29760f_ff1f1efb41ec49fbb1983ffa45c6933b.pdf` | `/files/westwood-medical-new-patient-application.pdf` |
 | `/account/*` (Wix member pages) | `/` |
@@ -28,8 +28,8 @@ exist on the new home page.
 - Check a few pages in Google's Rich Results Test.
 - Keep the Google Business Profile name, address, phone, hours and closure dates
   identical to the site.
-- Update closure dates in `tools/build_site.py` (`specialOpeningHoursSpecification`)
-  and in the page fragments when they change.
+- The announcement band and closure dates are the `NOTICE` and `CLOSURES` settings at
+  the top of `tools/build_site.py`. Set `NOTICE = ""` to remove the band.
 
 ## Editing pages
 

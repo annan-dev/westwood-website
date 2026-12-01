@@ -1,53 +1,55 @@
-{"path": "", "name": "Home", "priority": "1.0",
- "title": "Family Doctor in Richmond BC | Westwood Medical Clinic",
- "og": "Westwood Medical Clinic – Family Doctor in Richmond, BC",
- "desc": "Family medicine, specialists by referral, skin treatments and physiotherapy on Cook Road, Richmond BC. Mon–Fri 9–4, by appointment. Call 604-330-2095."}
+{"path": "", "name": "Home", "priority": "1.0", "hero_img": "hero-clinic-doctor",
+ "title": "Westwood Medical Clinic | Family Doctor in Richmond, BC",
+ "og": "Westwood Medical Clinic – Comprehensive care in Richmond, BC",
+ "desc": "Family medicine, specialists by referral, skin treatments and physiotherapy under one roof on Cook Road, Richmond BC. Mon–Fri 9–4. Call 604-330-2095."}
 ---
-<section class="hero" id="top">
-  <div>
+<section class="hero home" id="top">
+  <div class="copy">
     <span class="ww-label">Welcome to Westwood Medical · Richmond, BC</span>
-    <h1>Your family doctor in Richmond, with care that <em>stays</em> with you.</h1>
-    <p class="lead">Welcome to Westwood Medical. Offering comprehensive and compassionate longitudinal care to you and your family.</p>
-    <div class="btns"><a class="ww-btn" href="{{ava}}" target="_blank" rel="noopener">Ava Connect Login</a><a class="ww-btn alt" href="#services">Our services</a></div>
-    <p class="fine">ONLY FOR EXISTING PATIENTS AT OUR CLINIC</p>
+    <h1>Comprehensive care in Richmond, <em>under one roof.</em></h1>
+    <p class="lead">Family medicine, specialist consultations, skin treatments and physiotherapy. Comprehensive and compassionate longitudinal care to you and your family.</p>
+    <div class="btns"><a class="ww-btn" href="{{ava}}" target="_blank" rel="noopener">Book appointment</a><a class="ww-btn alt" href="#services">Our services</a></div>
+    <p class="fine">Ava Connect Login: ONLY FOR EXISTING PATIENTS AT OUR CLINIC</p>
+    <ul class="quick" aria-label="Our services">
+      <li><a href="{{r}}services/family-medicine/">Family medicine</a></li>
+      <li><a href="{{r}}services/specialists/">Specialists</a></li>
+      <li><a href="{{r}}services/skin-treatments/">Skin treatments</a></li>
+      <li><a href="{{r}}services/physiotherapy/">Physiotherapy</a></li>
+    </ul>
   </div>
-  <aside aria-label="New patient status">
-    <img class="mark" src="{{r}}assets/logo/icon.svg" alt="" width="372" height="157">
-    <span class="ww-badge">New Patient Registration (CLOSED)</span>
-    <strong>Westwood Medical is not accepting new patients at this time.</strong>
-    <p>Prospective patients are welcome to apply to join the waitlist.</p>
-    <p><a class="ww-btn alt sm" href="{{r}}new-patients/">How to join the waitlist</a></p>
-  </aside>
+  <figure class="photo">
+    <picture><source type="image/webp" srcset="{{r}}images/hero-clinic-doctor-480.webp 480w, {{r}}images/hero-clinic-doctor-960.webp 960w" sizes="(max-width:1100px) 92vw, 38vw"><img src="{{r}}images/hero-clinic-doctor-960.jpg" alt="A smiling doctor holding a clipboard in a clinic hallway" width="960" height="1200" fetchpriority="high"></picture>
+  </figure>
 </section>
 
-<div class="facts">
+<section class="sec tight" id="services">
+  <div class="sh"><h2>Four services, <em>one clinic</em></h2><p class="ww-label">How we look after you in Richmond</p></div>
+  <div class="panels">
+    <a class="panel" href="{{r}}services/family-medicine/">
+      <img src="{{r}}images/family-medicine-960.jpg" srcset="{{r}}images/family-medicine-480.webp 480w, {{r}}images/family-medicine-960.webp 960w" sizes="(max-width:760px) 92vw, 30vw" alt="A family doctor talking with a patient in her office" width="960" height="1200" loading="lazy">
+      <div class="txt"><span class="ww-label inverse">Family medicine</span><h3>Longitudinal care for your <em>whole family</em></h3><p>Primary care from a family doctor who knows you, plus walk-in visits.</p><span class="go">Family medicine <i>→</i></span></div>
+    </a>
+    <a class="panel" href="{{r}}services/specialists/">
+      <img src="{{r}}images/specialists-960.jpg" srcset="{{r}}images/specialists-480.webp 480w, {{r}}images/specialists-960.webp 960w" sizes="(max-width:760px) 92vw, 30vw" alt="A physician in scrubs reviewing a patient chart" width="960" height="1200" loading="lazy">
+      <div class="txt"><span class="ww-label inverse">Specialists · By referral</span><h3>Specialist care, <em>close to home</em></h3><p>Internal medicine and infectious diseases consultations.</p><span class="go">Specialist services <i>→</i></span></div>
+    </a>
+    <a class="panel" href="{{r}}services/skin-treatments/">
+      <img src="{{r}}images/skin-treatments-960.jpg" srcset="{{r}}images/skin-treatments-480.webp 480w, {{r}}images/skin-treatments-960.webp 960w" sizes="(max-width:760px) 92vw, 30vw" alt="A woman touching her cheek while looking in a mirror" width="960" height="1200" loading="lazy">
+      <div class="txt"><span class="ww-label inverse">Skin treatments</span><h3>Botox and <em>anti-aging</em></h3><p>Book your free consultation today!</p><span class="go">Skin treatments <i>→</i></span></div>
+    </a>
+    <a class="panel" href="{{r}}services/physiotherapy/">
+      <img src="{{r}}images/physiotherapy-960.jpg" srcset="{{r}}images/physiotherapy-480.webp 480w, {{r}}images/physiotherapy-960.webp 960w" sizes="(max-width:760px) 92vw, 30vw" alt="A woman stretching on a gym floor" width="960" height="1200" loading="lazy">
+      <div class="txt"><span class="ww-label inverse">Physiotherapy</span><h3>Move Better, <em>Feel Better</em></h3><p>Expert physiotherapy care for a healthier, more active you.</p><span class="go">Physiotherapy <i>→</i></span></div>
+    </a>
+  </div>
+</section>
+
+<div class="facts" style="margin-top:var(--gap)">
   <div class="ww-fact"><span class="ww-label">Where</span><strong>Unit 135 - 8120 Cook Road, Richmond, BC V6Y 1T9</strong></div>
   <div class="ww-fact"><span class="ww-label">Opening hours</span><strong>Mon - Fri, 9:00 am – 4:00 pm<br><small>by appointment only</small></strong></div>
   <div class="ww-fact"><span class="ww-label">Email</span><strong><a href="mailto:info@westwoodmedicalgroup.com" style="overflow-wrap:anywhere;font-size:.8em">info@westwoodmedicalgroup.com</a><br><small>Fax: 604-687-0769</small></strong></div>
   <div class="ww-fact hl"><span class="ww-label">Call</span><strong><a href="tel:+16043302095">604-330-2095</a></strong></div>
 </div>
-
-<section class="sec" id="services">
-  <div class="sh"><h2>Care, <em>under one roof</em></h2><p class="ww-label">Four ways we look after you in Richmond</p></div>
-  <div class="grid c4">
-    <a class="svc sage" href="{{r}}family-medicine/">
-      <img class="mark" src="{{r}}assets/logo/icon.svg" alt="" width="372" height="157" loading="lazy">
-      <span class="ww-label">Family medicine</span><h3>Longitudinal care for your <em>whole family</em></h3><p>Comprehensive and compassionate primary care from a family doctor who knows you.</p><span class="go">Family medicine and walk-in visits →</span>
-    </a>
-    <a class="svc deep" href="{{r}}specialists/">
-      <img class="mark" src="{{r}}assets/logo/icon.svg" alt="" width="372" height="157" loading="lazy">
-      <span class="ww-label">Specialists · By referral</span><h3>Specialist care, <em>close to home</em></h3><ul class="lines"><li>Internal medicine</li><li>Infectious diseases</li></ul><span class="go">Specialist services →</span>
-    </a>
-    <a class="svc blush" href="{{r}}skin-treatments/">
-      <img class="mark" src="{{r}}assets/logo/icon.svg" alt="" width="372" height="157" loading="lazy">
-      <span class="ww-label">Skin treatments</span><h3>Botox and <em>anti-aging</em> treatments</h3><p>Westwood Medical is now offering Botox and anti-aging treatments. Book your free consultation today!</p><span class="go">Skin treatments →</span>
-    </a>
-    <a class="svc sand" href="{{r}}physiotherapy/">
-      <img class="mark" src="{{r}}assets/logo/icon.svg" alt="" width="372" height="157" loading="lazy">
-      <span class="ww-label">Physiotherapy</span><h3>Move Better, <em>Feel Better</em></h3><p>Expert physiotherapy care for a healthier, more active you.</p><span class="go">Physiotherapy services →</span>
-    </a>
-  </div>
-</section>
 
 <section class="sec" id="walk-in">
   <div class="split">
@@ -62,64 +64,19 @@
       <h3>Policy on Third-Party Insurance Claims</h3>
       <p>To provide the highest standard of medical legal reporting, our clinic does not accept new or ongoing ICBC or WorkSafeBC claims on a walk-in basis.</p>
       <p>These specialized appointments require extended time and a consistent history with a primary care provider. Patients with active claims are encouraged to visit their primary care clinic or a dedicated Occupational Health Center.</p>
-      <a class="more" href="{{r}}family-medicine/">More about family medicine and walk-in visits →</a>
+      <a class="more" href="{{r}}services/family-medicine/#walk-in">More about walk-in visits →</a>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="important-notices">
-  <div class="sh"><h2>Important <em>Notices</em></h2><p class="ww-label">Please read before your visit</p></div>
-  <div class="grid c3">
-    <div class="tile sage">
-      <span class="ww-label">Important Notices</span>
-      <h3>Clinic Closures</h3>
-      <p>The clinic is closed on:</p>
-      <ul><li>November 11, 2026</li><li>December 24, 2026</li><li>December 25, 2026</li></ul>
-    </div>
-    <div class="tile">
-      <span class="ww-label">Late Cancellations/Missed Appointments</span>
-      <h3>Late Cancellations &amp; Missed Appointments</h3>
-      <p>We require at least 2 full business days in advance notice if you cancel/change an appointment. All no shows or late cancellations/changes are subject to a no-show fee.</p>
-      <p>For Telehealth appointments, physicians will call +/- 60 minutes from the original scheduled appointment time. Please ensure you are ready to pick up the call during this timeframe. In the case that you miss the call, you may be subject to a missed appointment fee.</p>
-      <p><strong>All consultations (In Person or Virtual): $100</strong></p>
-      <a class="more" href="{{r}}policies/#late-missed-appointments">Late and missed appointment policy →</a>
-    </div>
-    <div class="tile">
-      <span class="ww-label">MSP Coverage</span>
-      <h3>MSP Coverage</h3>
-      <p>Please verify that you are covered by MSP PRIOR to your scheduled appointment.</p>
-      <p>Patients who are not covered by MSP will be subjected to a $200+ service fee and must be paid prior to booking future appointments at our clinic.</p>
-      <a class="more" href="{{r}}pricing/">Uninsured services and fees →</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="pre-registration">
-  <div class="split">
-    <div>
-      <span class="ww-label">New Patient Registration (CLOSED)</span>
-      <h2>Join the <em>waitlist</em></h2>
-      <p>Westwood Medical is not accepting new patients at this time.</p>
-      <p>Prospective patients are welcome to apply to join the waitlist and will be notified if a space becomes available.</p>
-      <p>To help us manage the high volume of inquiries and maintain patient care, we kindly ask that you do not call the clinic regarding waitlist applications. We will contact you if an opening becomes available.</p>
-      <div class="btns" style="margin-top:clamp(18px,2.4vw,32px)"><a class="ww-btn" href="{{r}}new-patients/">New patient registration</a></div>
-    </div>
-    <ol class="steps">
-      <li class="ww-step"><span class="n">01</span><div><h3>Getting Started</h3><p>Download the New Patient Application Form.</p></div></li>
-      <li class="ww-step"><span class="n">02</span><div><h3>Complete the Application</h3><p>Fill out the application form. Incomplete forms may delay the processing of your application.</p></div></li>
-      <li class="ww-step"><span class="n">03</span><div><h3>Submit your Application</h3><p>Email your completed application to <a href="mailto:info@westwoodmedicalgroup.com?subject=New%20Patient%20%E2%80%93%20Last%20Name%2C%20First%20Name">info@westwoodmedicalgroup.com</a>. Subject Line: New Patient – Last Name, First Name</p></div></li>
-    </ol>
   </div>
 </section>
 
 <section class="sec" id="more">
-  <div class="sh"><h2>Everything else you may <em>need</em></h2><p class="ww-label">Clinic information</p></div>
+  <div class="sh"><h2>Good to know before you <em>visit</em></h2><p class="ww-label">Clinic information</p></div>
   <div class="grid c3">
-    <div class="tile"><span class="ww-label">Clinic Policies</span><h3>How the clinic works</h3><p>Patient commitment, appointment scheduling, virtual and phone appointments, medical records, communication and more.</p><a class="more" href="{{r}}policies/">Read the clinic policies →</a></div>
-    <div class="tile"><span class="ww-label">Pricing</span><h3>Uninsured Services &amp; Fees</h3><p>Fees for forms and letters, examinations, procedures and other services not covered by MSP.</p><a class="more" href="{{r}}pricing/">See the fee list →</a></div>
-    <div class="tile"><span class="ww-label">General Resources</span><h3>Screening and preventive care</h3><p>Cervical screening, mammogram, colon cancer screening, pregnancy and parenting, palliative care and vaccinations.</p><a class="more" href="{{r}}resources/">Browse general resources →</a></div>
-    <div class="tile"><span class="ww-label">FAQ</span><h3>Common questions</h3><p>Quick answers on booking, cancellations, MSP coverage, new patient applications and fees.</p><a class="more" href="{{r}}faq/">Frequently asked questions →</a></div>
-    <div class="tile"><span class="ww-label">Join Our Team (Physicians)</span><h3>Family physicians and locums</h3><p>Westwood Medical is seeking dedicated and passionate Family Physicians in the heart of central Richmond.</p><a class="more" href="{{r}}careers/">Physician opportunities →</a></div>
-    <div class="tile"><span class="ww-label">Partnerships</span><h3>Working with the clinic</h3><p>Teaching with the UBC Faculty of Medicine, referring physicians, and allied health professionals.</p><a class="more" href="{{r}}partnerships/">Partnerships →</a></div>
+    <div class="tile"><span class="ww-label">Clinic Policies</span><h3>How the clinic works</h3><p>Appointment scheduling, virtual and phone appointments, late cancellations and missed appointments, medical records and more.</p><a class="more" href="{{r}}about/policies/">Read the clinic policies →</a></div>
+    <div class="tile"><span class="ww-label">Pricing</span><h3>Uninsured Services &amp; Fees</h3><p>Please verify that you are covered by MSP PRIOR to your scheduled appointment. Fees for services not covered by MSP are listed in full.</p><a class="more" href="{{r}}about/pricing/">See the fee list →</a></div>
+    <div class="tile"><span class="ww-label">General Resources</span><h3>Screening and preventive care</h3><p>Cervical screening, mammogram, colon cancer screening, pregnancy and parenting, palliative care and vaccinations.</p><a class="more" href="{{r}}about/resources/">Browse general resources →</a></div>
+    <div class="tile"><span class="ww-label">FAQ</span><h3>Common questions</h3><p>Quick answers on booking, cancellations, MSP coverage, referrals and fees.</p><a class="more" href="{{r}}about/faq/">Frequently asked questions →</a></div>
+    <div class="tile"><span class="ww-label">Join Our Team (Physicians)</span><h3>Family physicians and locums</h3><p>Westwood Medical is seeking dedicated and passionate Family Physicians in the heart of central Richmond.</p><a class="more" href="{{r}}about/careers/">Physician opportunities →</a></div>
+    <div class="tile"><span class="ww-label">Partnerships</span><h3>Sponsor a clinic event</h3><p>Meet family doctors, specialists, residents, pharmacists, nurses and physiotherapists at our education events.</p><a class="more" href="{{r}}partnerships/">Partner with us →</a></div>
   </div>
 </section>

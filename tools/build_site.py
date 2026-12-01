@@ -20,21 +20,57 @@ YEAR = datetime.date.today().year
 AVA = "https://www.avaconnect.ca/"
 JANE = "https://westwoodmedicalclinic.janeapp.com/#staff_member/1"
 
-# (path, menu label, shown in the wide-screen header bar)
-NAV = [
-    ("", "Home", False),
-    ("family-medicine/", "Family medicine", True),
-    ("specialists/", "Specialists", True),
-    ("skin-treatments/", "Skin treatments", False),
-    ("physiotherapy/", "Physiotherapy", False),
-    ("new-patients/", "New patients", True),
-    ("policies/", "Policies", False),
-    ("pricing/", "Pricing", False),
-    ("careers/", "Careers", False),
-    ("resources/", "Resources", False),
-    ("faq/", "FAQ", False),
-    ("partnerships/", "Partnerships", False),
-    ("contact/", "Contact", True),
+# ---------------------------------------------------------------------------
+# Announcement band shown at the very top of every page.
+# Edit the text to change it; set NOTICE = "" to remove the band everywhere.
+NOTICE = "Holiday closure: the clinic is closed December 24 and December 25, 2026."
+# Dates the clinic is closed (YYYY-MM-DD). Used for Google's opening-hours data.
+CLOSURES = ["2026-12-24", "2026-12-25"]
+# ---------------------------------------------------------------------------
+
+SERVICES = [
+    ("services/family-medicine/", "Family medicine"),
+    ("services/specialists/", "Specialists"),
+    ("services/skin-treatments/", "Skin treatments"),
+    ("services/physiotherapy/", "Physiotherapy"),
+]
+ABOUT = [
+    ("about/policies/", "Policies"),
+    ("about/pricing/", "Pricing"),
+    ("about/careers/", "Careers"),
+    ("about/resources/", "Resources"),
+    ("about/faq/", "FAQ"),
+]
+EXTRA = [("partnerships/", "Partnerships"), ("contact/", "Contact")]
+
+WALKIN = "https://www.avaemr.ca/bookings/0805201d-8955-4e9c-b789-022bdd81a73e"
+DIRECTIONS = "https://www.google.com/maps/dir/?api=1&amp;destination=Westwood+Medical+Clinic+8120+Cook+Rd+%23135+Richmond+BC+V6Y+1T9"
+# Lucide icons (lucide.dev), inlined so no icon font has to load.
+ICON = '<svg class="ic" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
+I_MENU = ICON.format('<path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/>')
+I_CHEV = ICON.format('<path d="m6 9 6 6 6-6"/>')
+
+# Footer link columns: (heading, [(href relative to site root or absolute, label)])
+FOOTER = [
+    ("Services", [("services/", "All services"), ("services/family-medicine/", "Family medicine"), ("services/family-medicine/#walk-in", "Walk-in patients"),
+                  ("services/specialists/", "Specialists"), ("services/specialists/internal-medicine/", "Internal medicine"),
+                  ("services/specialists/infectious-diseases/", "Infectious diseases"), ("services/skin-treatments/", "Skin treatments"),
+                  ("services/skin-treatments/#botox", "Botox and anti-aging"), ("services/skin-treatments/#cosmetic-fees", "Cosmetic procedure fees"),
+                  ("services/physiotherapy/", "Physiotherapy")]),
+    ("About", [("about/", "About the clinic"), ("about/policies/", "Clinic policies"), ("about/pricing/", "Pricing"), ("about/pricing/#fees", "Uninsured services and fees"),
+               ("about/careers/", "Careers"), ("about/resources/", "General resources"), ("about/faq/", "FAQ")]),
+    ("Policies", [("about/policies/#appointment-scheduling", "Appointment scheduling"), ("about/policies/#virtual-phone-appointments", "Virtual and phone appointments"),
+                  ("about/policies/#late-missed-appointments", "Late and missed appointments"), ("about/policies/#medical-records", "Access to medical records"),
+                  ("about/policies/#uninsured-services", "Uninsured services"), ("about/policies/#language", "Language and interpreters"),
+                  ("about/policies/#locum-physicians", "Locum physicians"), ("about/policies/#students-residents", "Medical students and residents")]),
+    ("Resources", [("about/resources/#cervical-screening", "Cervical screening"), ("about/resources/#mammogram", "Mammogram"),
+                   ("about/resources/#colon-cancer-screening", "Colon cancer screening"), ("about/resources/#pregnancy-parenting", "Pregnancy and parenting"),
+                   ("about/resources/#palliative-care", "Palliative care"), ("about/resources/#vaccinations", "Vaccinations")]),
+    ("Patients", [(AVA, "Book an appointment"), (WALKIN, "Book a walk-in visit"), (JANE, "Book physiotherapy"),
+                  ("services/specialists/#referrals", "Specialist referrals"), ("about/faq/#booking", "Booking questions"),
+                  ("about/faq/#cancellations", "Cancellations and fees"), ("new-patients/", "New patient registration")]),
+    ("Work with us", [("partnerships/", "Partnerships"), ("partnerships/#sponsor", "Sponsor a clinic event"), ("about/careers/", "Family physician jobs"),
+                      ("about/careers/#locums", "Locum opportunities"), ("contact/", "Contact and hours"), ("contact/#map", "Map and directions")]),
 ]
 
 CLINIC = {
@@ -63,15 +99,15 @@ CLINIC = {
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "16:00"}],
     "specialOpeningHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"}
-        for d in ("2026-11-11", "2026-12-24", "2026-12-25")],
+        for d in CLOSURES],
     "medicalSpecialty": ["https://schema.org/PrimaryCare", "https://schema.org/Infectious",
                          "https://schema.org/Dermatology", "https://schema.org/Physiotherapy"],
     "availableService": [
-        {"@type": "MedicalTherapy", "name": "Family medicine", "url": BASE + "/family-medicine/"},
-        {"@type": "MedicalTherapy", "name": "Internal medicine consultations", "url": BASE + "/specialists/internal-medicine/"},
-        {"@type": "MedicalTherapy", "name": "Infectious diseases consultations", "url": BASE + "/specialists/infectious-diseases/"},
-        {"@type": "MedicalProcedure", "name": "Botox and anti-aging skin treatments", "url": BASE + "/skin-treatments/"},
-        {"@type": "PhysicalTherapy", "name": "Physiotherapy", "url": BASE + "/physiotherapy/"},
+        {"@type": "MedicalTherapy", "name": "Family medicine", "url": BASE + "/services/family-medicine/"},
+        {"@type": "MedicalTherapy", "name": "Internal medicine consultations", "url": BASE + "/services/specialists/internal-medicine/"},
+        {"@type": "MedicalTherapy", "name": "Infectious diseases consultations", "url": BASE + "/services/specialists/infectious-diseases/"},
+        {"@type": "MedicalProcedure", "name": "Botox and anti-aging skin treatments", "url": BASE + "/services/skin-treatments/"},
+        {"@type": "PhysicalTherapy", "name": "Physiotherapy", "url": BASE + "/services/physiotherapy/"},
     ],
     "contactPoint": [
         {"@type": "ContactPoint", "contactType": "reception", "telephone": "+1-604-330-2095",
@@ -136,14 +172,34 @@ def render(meta, body, names):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
     def cur(np):
-        if is404:
+        if is404 or not np:
             return ""
-        if np == p or (np and p.startswith(np)):
-            return ' aria-current="page"' if np == p else ' aria-current="true"'
-        return ""
-    main_nav = "".join(f'<a href="{r}{np}"{cur(np)}>{nl}</a>' for np, nl, bar in NAV if bar)
-    menu_nav = "".join(f'<a href="{r}{np}"{cur(np)}>{nl}</a>' for np, nl, bar in NAV)
-    foot_nav = "".join(f'<li><a href="{r}{np}">{nl}</a></li>' for np, nl, bar in NAV)
+        if np == p:
+            return ' aria-current="page"'
+        return ' aria-current="true"' if p.startswith(np) else ""
+
+    def href(h):
+        return h if h.startswith("http") else r + h
+
+    def ext(h):
+        return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
+    link = lambda np, nl: f'<a href="{r}{np}"{cur(np)}>{nl}</a>'
+    main_nav = ("".join(link(*s) for s in SERVICES)
+                + f'<div class="dd"><a href="{r}about/"{cur("about/")} aria-haspopup="true">About{I_CHEV}</a>'
+                + f'<div class="sub">{"".join(link(*s) for s in ABOUT)}</div></div>'
+                + "".join(link(*s) for s in EXTRA))
+    menu_nav = (f'<div><a class="h" href="{r}services/">Services</a>{"".join(link(*s) for s in SERVICES)}</div>'
+                f'<div><a class="h" href="{r}about/">About</a>{"".join(link(*s) for s in ABOUT)}</div>'
+                f'<div><a class="h" href="{r}">Clinic</a>{"".join(link(*s) for s in EXTRA)}</div>')
+    foot_cols = "".join(
+        f'<div><h3 class="ww-label">{h}</h3><ul>' + "".join(f'<li><a href="{href(u)}"{ext(u)}>{l}</a></li>' for u, l in links) + "</ul></div>"
+        for h, links in FOOTER)
+    notice = f'<div class="notice" role="note"><p>{NOTICE}</p></div>\n' if NOTICE else ""
+    preload_img = ""
+    if meta.get("hero_img"):
+        hi = meta["hero_img"]
+        preload_img = (f'<link rel="preload" as="image" type="image/webp" href="{r}images/{hi}-960.webp" '
+                       f'imagesrcset="{r}images/{hi}-480.webp 480w, {r}images/{hi}-960.webp 960w" imagesizes="(max-width:1100px) 92vw, 38vw" fetchpriority="high">\n')
     robots = "noindex, follow" if is404 else "index, follow, max-image-preview:large, max-snippet:-1"
     canonical = "" if is404 else f'<link rel="canonical" href="{url}">\n'
     og_url = "" if is404 else f'<meta property="og:url" content="{url}">\n'
@@ -181,32 +237,35 @@ def render(meta, body, names):
 <link rel="manifest" href="{r}site.webmanifest">
 <link rel="preload" href="{r}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}css/site.css">
+{preload_img}<link rel="stylesheet" href="{r}css/site.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
+{notice}<header class="bar">
   <a class="logo" href="{r}" aria-label="Westwood Medical Clinic home"><img class="li" src="{r}assets/logo/icon.svg" alt="" width="372" height="157"><img class="lt" src="{r}assets/logo/text.svg" alt="" width="372" height="123"></a>
   <nav class="main" aria-label="Main">{main_nav}</nav>
   <a class="ww-btn sm book" href="{AVA}" target="_blank" rel="noopener"><span>Book<span class="hide-sm"> appointment</span></span></a>
-  <details class="menu"><summary>Menu</summary><nav aria-label="All pages">{menu_nav}</nav></details>
+  <details class="menu"><summary>{I_MENU}<span>Menu</span></summary><nav aria-label="All pages">{menu_nav}</nav></details>
 </header>
 {crumbs_html}<main id="main">
 {body.strip()}
 </main>
 <footer class="foot">
-  <span class="ww-label">Contact</span>
-  <h2>Westwood Medical Clinic, Richmond</h2>
-  <a class="phone" href="tel:+16043302095" aria-label="Call Westwood Medical Clinic at 604-330-2095">604-330-2095</a>
+  <div class="top">
+    <div>
+      <span class="ww-label">Westwood Medical Clinic · Richmond, BC</span>
+      <p class="big-f">Comprehensive care, <em>under one roof.</em></p>
+    </div>
+    <div class="btns"><a class="ww-btn light" href="{AVA}" target="_blank" rel="noopener">Book an appointment</a><a class="ww-btn ghost" href="{JANE}" target="_blank" rel="noopener">Book physiotherapy</a></div>
+  </div>
   <div class="cols">
-    <address><span class="ww-label">Visit</span>Westwood Medical Clinic (Richmond)<br>Unit 135 - 8120 Cook Road<br>Richmond, BC V6Y 1T9<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Westwood+Medical+Clinic+8120+Cook+Rd+%23135+Richmond+BC+V6Y+1T9" target="_blank" rel="noopener">Get directions</a></address>
+    <address><span class="ww-label">Visit</span>Westwood Medical Clinic (Richmond)<br>Unit 135 - 8120 Cook Road<br>Richmond, BC V6Y 1T9<br><a href="{DIRECTIONS}" target="_blank" rel="noopener">Get directions</a></address>
     <p><span class="ww-label">Opening hours</span>Mon - Fri<br>9:00 am – 4:00 pm<br>by appointment only</p>
-    <p><span class="ww-label">Write</span><a href="mailto:info@westwoodmedicalgroup.com">info@westwoodmedicalgroup.com</a><br>Phone: <a href="tel:+16043302095">604-330-2095</a><br>Fax: 604-687-0769</p>
+    <p><span class="ww-label">Contact</span>Phone: <a href="tel:+16043302095">604-330-2095</a><br>Fax: 604-687-0769<br><a href="mailto:info@westwoodmedicalgroup.com">info@westwoodmedicalgroup.com</a></p>
     <p><span class="ww-label">Physiotherapy</span>Phone: <a href="tel:+16044997476">604-499-7476</a><br><a href="mailto:westwoodphysio@gmail.com">westwoodphysio@gmail.com</a></p>
   </div>
-  <div class="btns"><a class="ww-btn light" href="{AVA}" target="_blank" rel="noopener">Book an appointment</a><a class="ww-btn ghost" href="{JANE}" target="_blank" rel="noopener">Book physiotherapy</a><a class="ww-btn ghost" href="{r}contact/">Contact the clinic</a></div>
-  <nav class="fnav" aria-label="Footer"><ul>{foot_nav}</ul></nav>
+  <nav class="fnav" aria-label="Footer">{foot_cols}</nav>
   <div class="legal"><p>For all medical emergencies during and outside of clinic hours, please proceed to the nearest Emergency Department.</p><p>© {YEAR} Westwood Medical Group.</p></div>
 </footer>
 <script src="{r}js/site.js" defer></script>
@@ -228,8 +287,8 @@ def main():
             urls.append((meta["path"], meta.get("priority", "0.7")))
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(meta, body, names), encoding="utf-8")
-    order = {np: i for i, (np, _, _) in enumerate(NAV)}
-    urls.sort(key=lambda u: (order.get(u[0].split("/")[0] + "/" if u[0] else "", 99), u[0]))
+    top = ["", "services/", "about/", "new-patients/", "partnerships/", "contact/"]
+    urls.sort(key=lambda u: (next((i for i, s in enumerate(top) if s and u[0].startswith(s)), 0 if not u[0] else 9), u[0]))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for p, pr in urls]
     sm.append("</urlset>")
