@@ -13,33 +13,29 @@
 <style>
 :root{
   --cream:#f7f5ee;--paper:#fff;--ink:#14221b;--muted:#53635a;--deep:#0c4426;--green:#1d5a3c;--leaf:#3f8a62;
-  --sage:#dce8dc;--mint:#bfe3cc;--sand:#efe9dc;--blush:#f0ded3;--blush-ink:#5a2f1d;--clay:#b8542e;--mist:#e6efe6;
+  --sage:#dce8dc;--mint:#bfe3cc;--blush:#f0ded3;--blush-ink:#5a2f1d;--clay:#b8542e;--mist:#e6efe6;
   --hair:#14221b24;--hair-strong:#14221b59;--hair-inverse:#ffffff33;--on-deep:#e3efe6;--on-deep-quiet:#a9c7b4;
   --font-display:"Fraunces",Georgia,serif;--font-sans:"DM Sans",system-ui,sans-serif;
   --radius-sm:8px;--radius-lg:clamp(18px,2.4vw,32px);--radius-xl:clamp(28px,4vw,48px);--radius-pill:999px;
-  --pad:clamp(20px,5.5vw,84px);--gap:clamp(64px,10vw,140px);
+  --pad:clamp(20px,5.5vw,84px);--gap:clamp(44px,6vw,84px);
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 clamp(16px,1.15vw,19px)/1.6 var(--font-sans);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--font-display);font-weight:300;font-variation-settings:"opsz" 144;letter-spacing:-.028em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.7rem,7.2vw,6.4rem);line-height:1.02}
-h2{font-size:clamp(2rem,4.4vw,4rem);line-height:1.04}
-h3{font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.15;font-weight:400}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 clamp(16px,1.1vw,18px)/1.55 var(--font-sans);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--font-display);font-weight:300;font-variation-settings:"opsz" 144;letter-spacing:-.028em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,5.2rem);line-height:1.02}
+h2{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.06;margin:10px 0 18px}
 h1 em,h2 em{font-style:italic;color:var(--leaf)}
 p{margin:0 0 1em;text-wrap:pretty}
 p:last-child{margin-bottom:0}
 a{color:var(--green);text-underline-offset:3px}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:var(--radius-sm)}
-.muted{color:var(--muted)}
+a:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:var(--radius-sm)}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:16px;top:16px;background:var(--paper);padding:10px 16px;border-radius:var(--radius-sm);z-index:10}
 
 .ww-btn{display:inline-flex;align-items:center;gap:10px;font:500 17px/1 var(--font-sans);text-decoration:none;padding:15px 30px;border-radius:var(--radius-pill);background:var(--green);color:#fff;border:1px solid var(--green);cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
 .ww-btn:hover{background:var(--deep);border-color:var(--deep);transform:translateY(-2px)}
-.ww-btn.alt{background:transparent;color:var(--ink);border-color:var(--hair-strong)}
-.ww-btn.alt:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .ww-btn.light{background:var(--cream);color:var(--deep);border-color:var(--cream)}
 .ww-btn.light:hover{background:var(--sage);border-color:var(--sage)}
 .ww-btn.ghost{background:transparent;color:#fff;border-color:#ffffff73}
@@ -49,14 +45,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--leaf);outline-offs
 .ww-label.inverse{color:var(--sage)}
 .ww-badge{display:inline-flex;align-items:center;gap:10px;background:var(--blush);color:var(--blush-ink);padding:8px 16px;border-radius:var(--radius-pill);font:500 13px/1.3 var(--font-sans);letter-spacing:.06em}
 .ww-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--clay);flex:none}
-.ww-fact{background:#ffffff9e;border:1px solid var(--hair);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.ww-fact strong{font:400 clamp(20px,1.8vw,26px)/1.15 var(--font-display);letter-spacing:-.015em}
+.ww-fact{background:#ffffff9e;border:1px solid var(--hair);border-radius:var(--radius-lg);padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ww-fact strong{font:400 clamp(19px,1.6vw,24px)/1.15 var(--font-display);letter-spacing:-.015em}
 .ww-fact.hl{background:var(--deep);border-color:var(--deep);color:#fff}
 .ww-fact.hl .ww-label{color:var(--sage)}
-.ww-step{display:grid;grid-template-columns:clamp(64px,7vw,96px) 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.ww-step .n{font:italic 300 clamp(44px,5vw,64px)/1 var(--font-display);color:var(--leaf)}
-.ww-step h3{margin:0 0 4px}
-.ww-step p{margin:0}
 
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);background:#f7f5eed1;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(20,34,27,.1)}
 .logo{display:flex;align-items:center;gap:4px;height:clamp(34px,4vw,48px);text-decoration:none}
@@ -64,84 +56,49 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--leaf);outline-offs
 .logo .li{height:100%}
 .logo .lt{height:78%}
 
-main{display:block}
 .sec{padding:var(--gap) var(--pad) 0}
-.hero{padding:clamp(48px,8vw,120px) var(--pad) 0;display:grid;gap:clamp(28px,4vw,48px)}
-.hero .lead{font-size:clamp(18px,1.6vw,24px);line-height:1.45;max-width:38em;color:var(--muted);margin:0}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
-.sh{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,56px);max-width:52rem}
-.sh p{color:var(--muted);margin:0}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start}
-.split > div > h2{margin:14px 0 24px}
+.hero{padding:clamp(40px,6vw,84px) var(--pad) 0;display:grid;gap:clamp(20px,2.6vw,32px)}
+.hero .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:40em;color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.muted{color:var(--muted)}
 
-.flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.flow li{display:grid;grid-template-columns:3.5rem 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:2.6rem 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--hair);align-items:baseline}
 .flow li:first-child{border-top:1px solid var(--hair)}
-.flow .t{font:500 13px/1.3 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
-.flow h3{margin-bottom:4px}
-.flow p{margin:0;color:var(--muted)}
+.flow li::before{content:"0" counter(s);font:italic 300 1.5rem/1 var(--font-display);color:var(--leaf)}
+.flow b{font-weight:500}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--hair-strong);border-radius:var(--radius-pill);padding:7px 16px;font-size:15px;line-height:1.3}
 
-.grid{display:grid;gap:clamp(12px,1.6vw,24px)}
-.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tile{background:var(--paper);border:1px solid var(--hair);border-radius:var(--radius-lg);padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:12px;min-width:0}
-.tile p{color:var(--muted);margin:0}
-.tile.sage{background:var(--sage);border-color:transparent}
-.note{margin-top:clamp(20px,3vw,36px);max-width:52rem;color:var(--muted)}
-
-.level{background:var(--paper);border:1px solid var(--hair);border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:14px;min-width:0}
-.level .price{font:300 clamp(2.6rem,4.6vw,4.2rem)/1 var(--font-display);letter-spacing:-.03em;font-variation-settings:"opsz" 144}
-.level p{margin:0;color:var(--muted)}
-.level .spots{font:500 14px/1.3 var(--font-sans);color:var(--green)}
-.level.lead{background:var(--deep);border-color:var(--deep);color:#fff}
-.level.lead p{color:var(--on-deep)}
-.level.lead .ww-label,.level.lead .spots{color:var(--sage)}
-
-.tbl{margin-top:clamp(20px,3vw,36px);border:1px solid var(--hair);border-radius:var(--radius-lg);background:var(--paper);overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:clamp(15px,1.05vw,17px)}
-th,td{padding:14px clamp(14px,1.8vw,24px);text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
+.tbl{border:1px solid var(--hair);border-radius:var(--radius-lg);background:var(--paper);overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(15px,1vw,16.5px)}
+th,td{padding:11px clamp(14px,1.8vw,24px);text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
 tr:last-child td,tr:last-child th{border-bottom:0}
 thead th{background:var(--mist);font:500 12.5px/1.3 var(--font-sans);letter-spacing:.15em;text-transform:uppercase;color:var(--green)}
 tbody th{font-weight:400}
 td{white-space:nowrap}
 td.y{color:var(--green);font-weight:500}
 td.n{color:var(--hair-strong)}
+tr.price th,tr.price td{font-weight:500;color:var(--ink)}
+td.w{white-space:normal;color:var(--muted)}
+.note{margin-top:16px;color:var(--muted);font-size:.95em}
 
-.rules{list-style:none;margin:0;padding:0}
-.rules li{display:grid;grid-template-columns:minmax(0,1fr) 8rem;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.rules li:first-child{border-top:1px solid var(--hair)}
-.rules p{margin:6px 0 0;color:var(--muted)}
-.rules .amt{font:300 clamp(1.5rem,2.2vw,2rem)/1 var(--font-display);letter-spacing:-.02em;text-align:right}
-
-.terms{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.terms li{display:grid;grid-template-columns:12px 1fr;gap:16px;align-items:baseline}
-.terms li::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--green);transform:translateY(1px)}
-
-.steps{list-style:none;margin:0;padding:0}
-.steps li:first-child{border-top:1px solid var(--hair)}
-
-.band{margin-top:var(--gap);background:var(--deep);color:var(--on-deep);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:clamp(48px,7vw,110px) var(--pad) clamp(32px,4vw,56px)}
-.band h2{color:#fff}
+.band{margin-top:var(--gap);background:var(--deep);color:var(--on-deep);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:clamp(36px,5vw,72px) var(--pad) clamp(24px,3vw,40px);display:grid;gap:clamp(16px,2vw,24px)}
+.band h2{color:#fff;margin:0}
 .band h2 em{color:var(--mint)}
-.band .mail{display:block;margin:clamp(20px,3vw,40px) 0;font:300 clamp(1.5rem,4.6vw,4.4rem)/1.05 var(--font-display);letter-spacing:-.03em;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.band p{margin:0;max-width:40em}
+.band .mail{font:300 clamp(1.4rem,3.6vw,3rem)/1.05 var(--font-display);letter-spacing:-.03em;color:#fff;text-decoration:none;overflow-wrap:anywhere}
 .band .mail:hover{color:var(--mint)}
-.band .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--hair-inverse);border-bottom:1px solid var(--hair-inverse);margin-top:clamp(28px,4vw,48px)}
-.band .cols p{margin:8px 0 0}
-.band a{color:#fff}
-.band .legal{margin-top:24px;font-size:13px;line-height:20px;color:var(--on-deep-quiet)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.band .legal{padding-top:16px;border-top:1px solid var(--hair-inverse);font-size:13px;line-height:20px;color:var(--on-deep-quiet);max-width:none}
 
-@media (max-width:1000px){
-  .facts,.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .c3{grid-template-columns:1fr}
+@media (max-width:900px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split{grid-template-columns:1fr}
-  .band .cols{grid-template-columns:1fr}
 }
-@media (max-width:560px){
-  .facts,.c4{grid-template-columns:1fr}
-  .rules li{grid-template-columns:1fr}
-  .rules .amt{text-align:left}
-  .flow li{grid-template-columns:1fr;gap:4px}
+@media (max-width:520px){
+  .facts{grid-template-columns:1fr}
   .bar .ww-btn{padding:10px 16px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -149,11 +106,38 @@ td.n{color:var(--hair-strong)}
   .ww-btn{transition:none}
   .ww-btn:hover{transform:none}
 }
+@page{size:letter;margin:10mm}
 @media print{
-  .bar{position:static;box-shadow:none}
-  .bar .ww-btn,.btns{display:none}
-  .sec{padding-top:40px}
-  .tile,.level,.tbl,.ww-step,.rules li{break-inside:avoid}
+  html{font-size:8.6pt}
+  body{font-size:8.6pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root{--pad:0px;--gap:9pt;--radius-lg:10pt;--radius-xl:12pt}
+  .bar{position:static;box-shadow:none;background:none;padding:0 0 6pt;border-bottom:1px solid var(--hair)}
+  .bar .ww-btn,.btns,.skip{display:none}
+  .logo{height:24pt}
+  .hero{padding-top:8pt;gap:6pt}
+  h1{font-size:22pt}
+  h2{font-size:13pt;margin:2pt 0 4pt}
+  .hero .lead{font-size:10pt;max-width:none}
+  .ww-label{font-size:6.6pt}
+  .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6pt}
+  .ww-fact{padding:5pt 9pt;gap:2pt}
+  .ww-fact strong{font-size:10.5pt}
+  .split{grid-template-columns:1fr 1fr;gap:20pt}
+  .flow li{padding:3pt 0;grid-template-columns:20pt 1fr;gap:6pt}
+  .flow li::before{font-size:11pt}
+  .chips{gap:4pt}
+  .chips li{padding:2.5pt 8pt;font-size:8pt}
+  .ww-badge{padding:3pt 8pt;font-size:7.4pt}
+  .tbl{overflow:visible}
+  table{min-width:0;font-size:8.4pt}
+  th,td{padding:2.2pt 9pt}
+  thead th{font-size:6.6pt}
+  .note{margin-top:5pt;font-size:8pt}
+  .band{border-radius:10pt;padding:8pt 12pt;gap:3pt;break-inside:avoid}
+  .band h2{display:none}
+  .band .mail{font-size:13pt}
+  .band .legal{padding-top:5pt;font-size:7pt;line-height:1.4}
+  .sec,.tbl,.band{break-inside:avoid}
 }
 </style>
 </head>
@@ -168,106 +152,81 @@ td.n{color:var(--hair-strong)}
 <section class="hero">
   <span class="ww-label">Westwood Annual Event · Sponsorship package</span>
   <h1>One evening with our <em>medical community</em></h1>
-  <p class="lead">Westwood Medical invites you to sponsor our second annual dinner. About 70 guests share one room, from first-year medical students to established physicians.</p>
-  <div class="btns"><a class="ww-btn" href="#levels">See sponsorship levels</a><a class="ww-btn alt" href="#contact">Get in touch</a></div>
+  <p class="lead">Westwood Medical invites you to sponsor our second annual dinner, a networking evening hosted by our directors for the local medical community.</p>
   <div class="facts">
     <div class="ww-fact hl"><span class="ww-label">Date</span><strong>Saturday, January 23, 2027</strong></div>
     <div class="ww-fact"><span class="ww-label">Venue</span><strong>Quilchena Golf and Country Club</strong></div>
     <div class="ww-fact"><span class="ww-label">Guests</span><strong>About 70, by invitation</strong></div>
-    <div class="ww-fact"><span class="ww-label">Format</span><strong>Reception, welcome, networking dinner</strong></div>
-    
+    <div class="ww-fact"><span class="ww-label">Edition</span><strong>Second annual event</strong></div>
   </div>
 </section>
 
 <section class="sec" id="about">
   <div class="split">
     <div>
-      <span class="ww-label">About the event</span>
-      <h2>An evening built for <em>conversation</em></h2>
-      <p>The Westwood Annual Event is a social and networking evening, now in its second year, hosted by the directors of Westwood Medical. The directors meet the local medical community and explore ways to work together.</p>
-      <p>Westwood Medical brings family medicine, Westwood Specialists, Westwood Skin Treatments and Westwood Physio together under one roof in Richmond.</p>
-      <p>The program is short on purpose: a brief welcome, then the room is yours to meet people.</p>
-      <p><span class="ww-badge">Start time to be confirmed</span></p>
+      <span class="ww-label">Who attends</span>
+      <h2>The medical community, <em>in one room</em></h2>
+      <ul class="chips" aria-label="Who attends">
+        <li>Family physicians</li><li>Specialists</li><li>Medical residents</li><li>Medical students</li><li>Healthcare workers</li><li>Practice staff</li>
+      </ul>
     </div>
     <div>
-      <span class="ww-label" style="margin-bottom:16px">How the evening runs</span>
-      <ol class="flow">
-        <li><span class="t">01</span><div><h3>Reception</h3><p>Drinks and canapés as guests arrive. Sponsor displays are open.</p></div></li>
-        <li><span class="t">02</span><div><h3>Welcome</h3><p>A Westwood Medical director welcomes guests and thanks sponsors by name.</p></div></li>
-        <li><span class="t">03</span><div><h3>Networking and dinner</h3><p>Dinner and open conversation for the rest of the evening.</p></div></li>
+      <span class="ww-label">The evening</span>
+      <ol class="flow" style="margin-top:14px">
+        <li><div><b>Reception.</b> <span class="muted">Drinks and canapés, with sponsor displays open.</span></div></li>
+        <li><div><b>Welcome.</b> <span class="muted">A short welcome and thanks to sponsors by name.</span></div></li>
+        <li><div><b>Networking and dinner.</b> <span class="muted">Open conversation for the rest of the night.</span></div></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="sec" id="who-attends">
-  <div class="sh"><span class="ww-label">Who attends</span><h2>Every stage of a <em>medical career</em></h2><p>At about 70 guests, your representatives can meet most of the room in one evening.</p></div>
-  <div class="grid c4">
-    <div class="tile"><h3>Family physicians and specialists</h3><p>Practice owners and incorporated professionals making decisions on finances, insurance, space, staffing and technology.</p></div>
-    <div class="tile"><h3>Medical residents</h3><p>One to two years from independent practice, choosing where to work and setting up their first accounts, coverage and corporations.</p></div>
-    <div class="tile"><h3>Medical students</h3><p>Early in training and forming long-term loyalties to the firms that showed up for them.</p></div>
-    <div class="tile sage"><h3>Healthcare workers and practice staff</h3><p>Managers, MOAs and allied professionals who run practices day to day and influence what gets bought and used.</p></div>
-  </div>
-  <p class="note">Sponsors who fit this audience include wealth management firms, banks, insurers, accounting and legal practices serving physicians, EMR and health technology vendors, medical suppliers, and local businesses.</p>
-</section>
-
 <section class="sec" id="levels">
-  <div class="sh"><span class="ww-label">Sponsorship levels</span><h2>Three ways to <em>take part</em></h2><p>Sponsorship goes entirely to venue, catering and event costs. All prices are in Canadian dollars.</p></div>
-  <div class="grid c3">
-    <div class="level lead"><span class="ww-label">Lead sponsor</span><div class="price">$4,000</div><span class="spots">One available</span><p>The evening&rsquo;s principal partner. &ldquo;Supported by&rdquo; credit on the invitation, the best display position and four places for your team.</p></div>
-    <div class="level"><span class="ww-label">Supporting sponsor</span><div class="price">$2,000</div><p>A display table at the reception, two places for your team and your logo throughout the room.</p></div>
-    <div class="level"><span class="ww-label">Friend of the event</span><div class="price">$500</div><p>For organisations that want to support the evening and be thanked by name, without attending.</p></div>
-  </div>
+  <span class="ww-label">Sponsorship levels</span>
+  <h2>Three ways to <em>take part</em></h2>
   <div class="tbl" role="region" aria-label="Benefits by sponsorship level" tabindex="0">
     <table>
       <thead><tr><th scope="col">Benefit</th><th scope="col">Lead</th><th scope="col">Supporting</th><th scope="col">Friend</th></tr></thead>
       <tbody>
-        <tr><th scope="row">&ldquo;Supported by&rdquo; credit on invitation and all materials</th><td class="y">Yes</td><td class="n">–</td><td class="n">–</td></tr>
+        <tr class="price"><th scope="row">Price (CAD)</th><td>$4,000</td><td>$2,000</td><td>$500</td></tr>
+        <tr><th scope="row">&ldquo;Supported by&rdquo; credit on the invitation</th><td class="y">Yes</td><td class="n">–</td><td class="n">–</td></tr>
         <tr><th scope="row">Display table at the reception</th><td class="y">Premium position</td><td class="y">Yes</td><td class="n">–</td></tr>
         <tr><th scope="row">Places for your representatives</th><td class="y">4</td><td class="y">2</td><td class="n">–</td></tr>
+        <tr><th scope="row">Logo on table cards and signage</th><td class="y">Largest</td><td class="y">Yes</td><td class="n">–</td></tr>
         <tr><th scope="row">Your item in the guest gift bag</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th scope="row">Opt-in contact sign-up at your display table</th><td class="y">Yes</td><td class="y">Yes</td><td class="n">–</td></tr>
-        <tr><th scope="row">Logo on table cards and event signage</th><td class="y">Largest</td><td class="y">Yes</td><td class="n">–</td></tr>
-        <tr><th scope="row">Thanks by name in the host&rsquo;s welcome</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-        <tr><th scope="row">Printed program and post-event thank-you email</th><td class="y">Logo</td><td class="y">Logo</td><td class="y">Name</td></tr>
-        <tr><th scope="row">Post-event recap: attendance by group, and photos</th><td class="y">Yes</td><td class="y">Yes</td><td class="n">–</td></tr>
-        <tr><th scope="row">First right of refusal for the 2028 dinner</th><td class="y">Yes</td><td class="y">Yes</td><td class="n">–</td></tr>
+        <tr><th scope="row">Thanks by name in the welcome</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Program and thank-you email</th><td class="y">Logo</td><td class="y">Logo</td><td class="y">Name</td></tr>
+        <tr><th scope="row">First right of refusal for 2028</th><td class="y">Yes</td><td class="y">Yes</td><td class="n">–</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">Every guest takes home a gift bag with an item from each sponsor, set out on a table for guests to collect.</p>
 </section>
 
 <section class="sec" id="single-items">
-  <div class="split">
-    <div>
-      <span class="ww-label">Single-item sponsorships</span>
-      <h2>Put your name on <em>one part</em> of the night</h2>
-      <p class="muted">These stand alone or add to any level. Each is credited by name on signage and in the host&rsquo;s welcome.</p>
-      <p class="muted">In-kind contributions such as wine, printing or audiovisual are welcome and recognised at the level matching their value.</p>
-    </div>
-    <ul class="rules">
-      <li><div><h3>Learners&rsquo; table</h3><p>Host the table for medical students and residents, with your name and your materials displayed there.</p></div><span class="amt">$1,000</span></li>
-      <li><div><h3>Welcome reception</h3><p>Drinks and canapés for the first hour, with your signage at the bar.</p></div><span class="amt">$1,500</span></li>
-      <li><div><h3>Dessert and coffee</h3><p>The closing course, with your name on the dessert station.</p></div><span class="amt">$500</span></li>
-      <li><div><h3>Photography</h3><p>Event photographer, with your logo on the shared photo gallery.</p></div><span class="amt">$500</span></li>
-      <li><div><h3>Door prize</h3><p>A prize you provide and present yourself.</p></div><span class="amt">In kind</span></li>
-    </ul>
+  <span class="ww-label">Single-item sponsorships</span>
+  <h2>Or put your name on <em>one part</em> of the night</h2>
+  <div class="tbl" role="region" aria-label="Single-item sponsorships" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Item</th><th scope="col">What you get</th><th scope="col">Price (CAD)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Learners&rsquo; table</th><td class="w">The medical students&rsquo; and residents&rsquo; table carries your name and your materials.</td><td>$1,000</td></tr>
+        <tr><th scope="row">Welcome reception</th><td class="w">Your signage at the bar for the first hour.</td><td>$1,500</td></tr>
+        <tr><th scope="row">Dessert and coffee</th><td class="w">Your name on the dessert station.</td><td>$500</td></tr>
+        <tr><th scope="row">Photography</th><td class="w">Your logo on the shared photo gallery.</td><td>$500</td></tr>
+        <tr><th scope="row">Door prize</th><td class="w">A prize you provide and present.</td><td>In kind</td></tr>
+      </tbody>
+    </table>
   </div>
+  <p class="note">Every guest takes home a gift bag with an item from each sponsor. In-kind contributions are welcome.</p>
 </section>
 
 <footer class="band" id="contact">
   <span class="ww-label inverse">Become a sponsor</span>
-  <h2 style="margin-top:14px">Let&rsquo;s plan the evening <em>together</em></h2>
-  <p style="max-width:38em;margin-top:18px">Email us with the level you have in mind, or with an idea of your own. We will reply with details and next steps.</p>
+  <h2>Let&rsquo;s plan the evening <em>together</em></h2>
   <a class="mail" href="mailto:info@westwoodmedicalgroup.com?subject=Westwood%20Annual%20Event%20sponsorship">info@westwoodmedicalgroup.com</a>
+  <p>Email us with the level you have in mind, or an idea of your own, or call <a href="tel:+16043302095" style="color:#fff;white-space:nowrap">604-330-2095</a>.</p>
   <div class="btns"><a class="ww-btn light" href="mailto:info@westwoodmedicalgroup.com?subject=Westwood%20Annual%20Event%20sponsorship">Email a sponsorship enquiry</a><a class="ww-btn ghost" href="tel:+16043302095">Call 604-330-2095</a></div>
-  <div class="cols">
-    <div><span class="ww-label inverse">Contact</span><p><a href="mailto:info@westwoodmedicalgroup.com?subject=Westwood%20Annual%20Event%20sponsorship">info@westwoodmedicalgroup.com</a><br><a href="tel:+16043302095">604-330-2095</a></p></div>
-    <div><span class="ww-label inverse">Westwood Medical</span><p>Family medicine · Westwood Specialists<br>Westwood Skin Treatments · Westwood Physio</p></div>
-    <div><span class="ww-label inverse">Event</span><p>Saturday, January 23, 2027<br>Quilchena Golf and Country Club, Richmond</p></div>
-  </div>
-  <p class="legal">Details are subject to change until confirmed in writing. © 2026 Westwood Medical Group.</p>
+  <p class="legal">Start time to be confirmed. Details are subject to change until confirmed in writing. © 2026 Westwood Medical Group.</p>
 </footer>
 </main>
 </body>
