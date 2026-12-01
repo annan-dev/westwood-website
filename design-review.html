@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westwood – Current Design Language</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Nunito+Sans:wght@300;400;800&display=swap">
+<style>
+:root{--teal:#3d768a;--cream:#fbfbf3;--ink:#2b2716;--sand:#f2eddb;--tan:#d6cdac;--olive:#777355;--forest:#09371f;--green:#2d5440;--mint:#e1f8f0;--slate:#294f5c;--deep:#14272e;--sky:#7494aa;--grey:#727272}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 16px/1.4 "Nunito Sans",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{font-family:"Rozha One",serif;font-weight:400;margin:0}
+header.top{background:#fff;border-bottom:1px solid var(--tan);padding:16px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:0}
+header.top img{height:46px}
+nav a{color:var(--ink);text-decoration:none;margin-right:16px;font-size:14px}
+.btn{display:inline-block;background:var(--teal);color:var(--cream);padding:10px 22px;text-decoration:none;font-weight:400;border:1px solid var(--teal)}
+.btn.alt{background:var(--cream);color:var(--teal)}
+.note{background:var(--sand);border-left:4px solid var(--teal);padding:12px 16px;margin:24px 0;font-size:14px}
+section{margin-top:48px}
+h2{font-size:40px;color:var(--forest);margin-bottom:16px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw div{border:1px solid var(--tan);background:#fff}
+.sw i{display:block;height:70px}
+.sw span{display:block;padding:8px;font-size:12px}
+.sw b{display:block;font-weight:800;font-size:13px}
+.type div{background:#fff;border:1px solid var(--tan);padding:16px;margin-bottom:12px}
+.type small{display:block;color:var(--grey);font-size:12px;margin-bottom:6px}
+.hero{background:var(--sand);padding:48px 24px;text-align:center}
+.hero h1{font-size:50px;color:var(--forest)}
+.hero p{font-size:20px;max-width:560px;margin:12px auto 24px}
+.badge{display:inline-block;background:var(--forest);color:var(--mint);font-size:12px;font-weight:800;padding:4px 12px;margin-bottom:16px;letter-spacing:.05em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--tan);padding:20px}
+.card h3{font-size:25px;color:var(--teal);margin-bottom:8px}
+footer{margin-top:48px;color:var(--grey);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="https://static.wixstatic.com/media/29760f_97e4d856a84b45b089f262195f6274c9~mv2.png" alt="Westwood Medical logo">
+  <nav><a href="#">Home</a><a href="#">Skin Treatments</a><a href="#">Physiotherapy</a><a href="#">New Patient Registration</a><a href="#">Clinic Policies</a><a href="#">Fees</a><a href="#">Contact Us</a></nav>
+  <a class="btn" href="#">Book Appointment</a>
+</div></header>
+
+<div class="wrap">
+<div class="note"><b>Review page.</b> Values below were extracted from the live site's theme CSS (westwoodmedicalgroup.com, a Wix site). Rozha One is loaded from Google Fonts; the site's body font (Avenir LT Light / DIN Next Light) is licensed, so Nunito Sans is shown here as a stand-in. Component styling (sizes, layout) is a representative mock-up, not a pixel copy.</div>
+
+<section><h2>Colour palette</h2>
+<div class="sw">
+<div><i style="background:#3d768a"></i><span><b>Teal – primary</b>#3d768a · buttons, links, accents</span></div>
+<div><i style="background:#fbfbf3"></i><span><b>Cream – page bg</b>#fbfbf3 · button text</span></div>
+<div><i style="background:#2b2716"></i><span><b>Ink – body text</b>#2b2716</span></div>
+<div><i style="background:#f2eddb"></i><span><b>Sand</b>#f2eddb · section bg</span></div>
+<div><i style="background:#d6cdac"></i><span><b>Tan</b>#d6cdac · borders</span></div>
+<div><i style="background:#777355"></i><span><b>Olive</b>#777355</span></div>
+<div><i style="background:#09371f"></i><span><b>Forest</b>#09371f · headings/badges</span></div>
+<div><i style="background:#2d5440"></i><span><b>Green</b>#2d5440</span></div>
+<div><i style="background:#e1f8f0"></i><span><b>Mint</b>#e1f8f0</span></div>
+<div><i style="background:#294f5c"></i><span><b>Slate teal</b>#294f5c</span></div>
+<div><i style="background:#14272e"></i><span><b>Deep teal</b>#14272e</span></div>
+<div><i style="background:#7494aa"></i><span><b>Sky</b>#7494aa</span></div>
+<div><i style="background:#727272"></i><span><b>Grey</b>#727272 · secondary text</span></div>
+<div><i style="background:#ffffff"></i><span><b>White</b>#ffffff</span></div>
+</div></section>
+
+<section><h2>Typography</h2>
+<div class="type">
+<div><small>Headings – Rozha One (serif) · H1 60px / H2 40px / H3 25px · line-height 1.4</small><span style="font-family:'Rozha One';font-size:50px;color:var(--forest)">Welcome to Westwood Medical</span></div>
+<div><small>Subheading – Avenir LT Light 25px</small><span style="font-size:25px">Offering comprehensive and compassionate longitudinal care to you and your family</span></div>
+<div><small>Body – Avenir LT Light / DIN Next Light 16px, line-height 1.4</small>Standard appointments are 10–15 minutes. Please cancel at least 48 hours ahead.</div>
+<div><small>Label / emphasis – Avenir Heavy 14–20px</small><b style="font-weight:800;font-size:20px">Opening Hours</b></div>
+</div></section>
+
+<section><h2>Buttons &amp; components</h2>
+<p><a class="btn" href="#">Primary: teal fill, cream text</a> &nbsp; <a class="btn alt" href="#">Secondary: cream fill, teal border</a></p>
+<p style="font-size:14px;color:var(--grey)">Square corners (0–2px radius); hover swaps primary fill to cream.</p>
+<div class="cards">
+<div class="card"><h3>Skin Treatments</h3>Botox and anti-aging treatments. Book your free consultation today.</div>
+<div class="card"><h3>Physiotherapy</h3>Move Better, Feel Better.</div>
+<div class="card"><h3>New Patient Registration</h3>Currently closed — waitlist only.</div>
+</div></section>
+
+<section><h2>Page pattern</h2>
+<div class="hero"><span class="badge">ONLY FOR EXISTING PATIENTS AT OUR CLINIC</span>
+<h1>Welcome to Westwood Medical</h1>
+<p>Offering comprehensive and compassionate longitudinal care to you and your family</p>
+<a class="btn" href="#">Book Appointment</a></div>
+<p style="font-size:14px">Structure: header (logo, 7-item nav, Book Appointment) → welcome hero → Walk-In notice → Clinic Closures → Skin Treatments → Physiotherapy → New Patient Registration → Join Our Team → Clinic Policies → Fees → General Resources → Contact Us.</p></section>
+
+<section><h2>Content to carry over</h2>
+<p><b>Westwood Medical Clinic (Richmond)</b> · Unit 135 – 8120 Cook Road, Richmond, BC V6Y 1T9<br>
+Mon–Fri 9:00 am – 4:00 pm, by appointment only · Tel 604-330-2095 · Fax 604-687-0769 · info@westwoodmedicalgroup.com<br>
+Physio: 604-499-7476 · westwoodphysio@gmail.com</p></section>
+<footer>Source: westwoodmedicalgroup.com (fetched 2026-12-01). Footer content of the old site was not captured.</footer>
+</div>
+</body>
+</html>
