@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Westwood Medical Clinic | Family Doctor, Skin Treatments &amp; Physiotherapy in Richmond BC</title>
-<meta name="description" content="Comprehensive, compassionate family care on Cook Road, Richmond BC. Skin treatments and physiotherapy. Mon–Fri 9–4. Call 604-330-2095.">
+<title>Westwood Medical Clinic | Family Doctor in Richmond BC</title>
+<meta name="description" content="Family medicine, specialists, skin treatments and physiotherapy on Cook Road, Richmond BC. Mon–Fri 9–4. Call 604-330-2095.">
 <meta name="theme-color" content="#f7f5ee">
 <meta property="og:title" content="Westwood Medical Clinic – Richmond, BC">
-<meta property="og:description" content="Comprehensive, compassionate family care, skin treatments and physiotherapy in Richmond, BC.">
+<meta property="og:description" content="Family medicine, specialists, skin treatments and physiotherapy in Richmond, BC.">
 <meta property="og:type" content="website">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
@@ -47,7 +50,8 @@ main{position:relative;z-index:1}
 /* header */
 .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:clamp(16px,3vw,48px);padding:14px var(--pad);transition:background .4s,box-shadow .4s,padding .4s}
 .bar.solid{background:rgba(247,245,238,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(20,34,27,.1);padding-top:10px;padding-bottom:10px}
-.bar .logo img{height:clamp(36px,3.2vw,48px);width:auto}
+.logo{display:flex;align-items:center;gap:calc(var(--lh)*.08);--lh:clamp(36px,3.3vw,54px);text-decoration:none}
+.logo img{display:block;width:auto}.logo .li{height:var(--lh)}.logo .lt{height:calc(var(--lh)*.783)}
 .bar nav{display:flex;gap:clamp(14px,2vw,36px);margin-left:auto}
 .bar nav a{font-weight:500;font-size:15px;text-decoration:none;padding:6px 0;background:linear-gradient(var(--leaf),var(--leaf)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
 .bar nav a:hover{background-size:100% 1px}
@@ -95,16 +99,25 @@ main{position:relative;z-index:1}
 .panels{display:flex;gap:var(--gap);height:min(64svh,860px);min-height:440px}
 .panel{flex:1;position:relative;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;transition:flex .7s var(--ease)}
 .panel:hover,.panel:focus-visible{flex:1.55}
-.panel img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;z-index:-2;transition:transform .9s var(--ease)}
-.panel:hover img{transform:scale(1.05)}
+.panel > img:not(.mark){position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;z-index:-2;transition:transform .9s var(--ease)}
+.panel:hover > img:not(.mark){transform:scale(1.05)}
 .panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,44,25,.88) 0%,rgba(8,44,25,.35) 42%,rgba(8,44,25,0) 70%)}
 .panel .txt{position:absolute;inset:auto 0 0 0;padding:clamp(20px,2.2vw,40px);display:flex;flex-direction:column;gap:10px}
 .panel .label{color:var(--sage)}
-.panel h3{font-size:clamp(1.9rem,2.8vw,3.6rem)}
+.panel h3{font-size:clamp(1.7rem,2.2vw,3rem)}
 .panel h3 em{color:#bfe3cc}
 .panel p{max-width:34ch;opacity:.92;font-size:.96em}
 .panel .go{display:inline-flex;gap:8px;font-weight:500;margin-top:4px}
 .panel .go i{font-style:normal;transition:transform .4s var(--ease)}.panel:hover .go i{transform:translateX(6px)}
+
+.panel.specialists{background:var(--deep)}
+.panel.specialists::after{display:none}
+.panel.specialists .mark{position:absolute;inset:auto;left:auto;right:-18%;top:6%;width:96%;height:auto;object-fit:contain;z-index:0;filter:brightness(0) invert(1);opacity:.1;transition:transform .9s var(--ease),opacity .6s}
+.panel.specialists:hover .mark{transform:scale(1.04) translateX(-3%);opacity:.16}
+.panel.specialists .txt{z-index:1}
+.panel .spec{list-style:none;padding:0;display:grid;gap:0;margin:6px 0 4px;max-width:34ch}
+.panel .spec li{font:300 clamp(1.25rem,1.7vw,2.1rem)/1.2 var(--display);letter-spacing:-.015em;padding:8px 0;border-top:1px solid rgba(255,255,255,.24)}
+.panel .spec li:last-child{border-bottom:1px solid rgba(255,255,255,.24)}
 
 /* statement */
 .statement{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(24px,5vw,100px);align-items:center}
@@ -154,6 +167,9 @@ main{position:relative;z-index:1}
   .bar nav{display:none}.bar .btn{margin-left:auto}
 }
 @media (max-width:760px){
+  .logo{--lh:34px}
+  .bar .btn{white-space:nowrap;padding:11px 20px}
+  .panel.specialists .mark{right:-30%;width:120%}
   .panels{flex-direction:column;height:auto;min-height:0}
   .panel{min-height:clamp(260px,44svh,380px);flex:none}
   .panel:hover{flex:none}
@@ -167,6 +183,8 @@ main{position:relative;z-index:1}
 }
 @media (max-height:720px){.hero .lead{display:none}}
 @media (max-height:620px) and (max-width:760px){.facts>div:nth-child(2){display:none}.facts{grid-template-columns:1fr 1fr}}
+.bar .btn{white-space:nowrap}
+@media (max-width:480px){.hide-sm{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*{transition:none!important}}
 </style>
 </head>
@@ -176,9 +194,9 @@ main{position:relative;z-index:1}
 <div class="progress" aria-hidden="true"></div>
 
 <header class="bar" id="bar">
-  <a class="logo" href="#top" aria-label="Westwood Medical home"><img src="https://static.wixstatic.com/media/29760f_97e4d856a84b45b089f262195f6274c9~mv2.png" alt="Westwood Medical" width="148" height="48"></a>
+  <a class="logo" href="#top" aria-label="Westwood Medical home"><img class="li" src="assets/logo/icon.svg" alt="" width="372" height="157"><img class="lt" src="assets/logo/text.svg" alt="" width="372" height="123"></a>
   <nav aria-label="Main"><a href="#services">Services</a><a href="#care">Our care</a><a href="#patients">New patients</a><a href="#contact">Contact</a></nav>
-  <a class="btn sm" href="https://www.avaconnect.ca/" target="_blank" rel="noopener">Book appointment</a>
+  <a class="btn sm" href="https://www.avaconnect.ca/" target="_blank" rel="noopener"><span>Book<span class="hide-sm"> appointment</span></span></a>
 </header>
 <nav class="dots" id="dots" aria-label="Page sections"></nav>
 
@@ -188,7 +206,7 @@ main{position:relative;z-index:1}
   <div class="copy">
     <span class="label" data-fade>Westwood Medical Clinic · Richmond, BC</span>
     <h1 aria-label="Care that stays with you."><span class="w"><span>Care</span></span> <span class="w"><span>that</span></span> <span class="w"><span><em>stays</em></span></span> <span class="w"><span>with</span></span> <span class="w"><span>you.</span></span></h1>
-    <p class="lead" data-fade>Comprehensive, compassionate family medicine, skin treatments and physiotherapy, all under one roof.</p>
+    <p class="lead" data-fade>Comprehensive, compassionate family medicine, specialist care, skin treatments and physiotherapy, all under one roof.</p>
     <div class="btns" data-fade><a class="btn" href="https://www.avaconnect.ca/" target="_blank" rel="noopener">Book appointment</a><a class="btn alt" href="#services">Our services</a></div>
   </div>
   <div class="facts" data-fade>
@@ -200,11 +218,15 @@ main{position:relative;z-index:1}
 </section>
 
 <section class="screen" id="services" data-label="Services">
-  <div class="sec-head"><h2>Care, <em>under one roof</em></h2><p class="label">Three ways we look after you</p></div>
+  <div class="sec-head"><h2>Care, <em>under one roof</em></h2><p class="label">Four ways we look after you</p></div>
   <div class="panels">
     <a class="panel" href="#patients">
       <img src="https://static.wixstatic.com/media/11062b_853253fc3a0b48eb930e69dadd19fb36~mv2.jpg/v1/fill/w_1000,h_1200,al_c,q_78,enc_auto/family.jpg" alt="A doctor listens to a child’s chest with a stethoscope while the child’s mother smiles" width="1000" height="1200" loading="lazy">
       <div class="txt"><span class="label">Family medicine</span><h3>Longitudinal care for your <em>whole family</em></h3><p>One doctor who knows you, from checkups to ongoing care.</p><span class="go">For existing patients <i>→</i></span></div>
+    </a>
+    <a class="panel specialists" href="mailto:info@westwoodmedicalgroup.com?subject=Specialist%20services">
+      <img class="mark" src="assets/logo/icon.svg" alt="" width="372" height="157" loading="lazy">
+      <div class="txt"><span class="label">Specialists · Coming soon</span><h3>Specialist care, <em>close to home</em></h3><ul class="spec"><li>Internal medicine</li><li>Infectious diseases</li></ul><span class="go">Ask about specialist services <i>→</i></span></div>
     </a>
     <a class="panel" href="mailto:info@westwoodmedicalgroup.com?subject=Skin%20treatments%20consultation">
       <img src="https://static.wixstatic.com/media/11062b_65f9f2dab9c74d028bbf74a9ddff2ff9~mv2.jpeg/v1/fill/w_1000,h_1200,al_c,q_78,enc_auto/skin.jpg" alt="A smiling woman having a skin consultation" width="1000" height="1200" loading="lazy">
@@ -513,7 +535,7 @@ main{position:relative;z-index:1}
     // services
     gsap.from('.panel', { y: 90, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .14, scrollTrigger: { trigger: '.panels', start: 'top 85%' } });
     gsap.from('#services .sec-head > *', { y: 30, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: '#services', start: 'top 70%' } });
-    gsap.utils.toArray('.panel img').forEach(function(img){
+    gsap.utils.toArray('.panel > img:not(.mark)').forEach(function(img){
       gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.parentNode, scrub: true, start: 'top bottom', end: 'bottom top' } });
     });
 

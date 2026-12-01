@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Westwood Medical – Design Direction</title>
 <meta name="description" content="Design direction and SEO guidelines for the new Westwood Medical Clinic website, Richmond BC.">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
@@ -33,7 +36,8 @@ section{scroll-margin-top:84px}
 
 /* nav */
 .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:clamp(16px,3vw,48px);padding:14px var(--pad);background:rgba(247,245,238,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:var(--hair)}
-.bar .logo img{height:44px;width:auto}
+.logo{display:flex;align-items:center;gap:calc(var(--lh)*.08);--lh:clamp(36px,3.3vw,54px);text-decoration:none}
+.logo img{display:block;width:auto}.logo .li{height:var(--lh)}.logo .lt{height:calc(var(--lh)*.783)}
 .bar nav{display:flex;gap:clamp(14px,2vw,34px);margin-left:auto;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .bar nav a{font-weight:500;font-size:15px;text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:1px solid transparent}
 .bar nav a:hover{border-color:var(--teal)}
@@ -92,6 +96,10 @@ section{scroll-margin-top:84px}
 .svc h3{font-size:clamp(1.8rem,2.6vw,3.2rem)}
 .svc p{color:var(--muted);font-size:.96em}
 .svc .go{margin-top:auto;font-weight:500;color:var(--teal-d)}
+.svc.text{justify-content:flex-end;background:var(--deep);color:#fff;border-color:var(--deep);position:relative;padding-top:clamp(22px,2vw,36px)}
+.svc.text .mark{position:absolute;right:-20%;top:4%;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.1}
+.svc.text .body{position:relative;z-index:1;justify-content:flex-end}.svc.text .label{color:var(--sage)}.svc.text h3 em{color:#bfe3cc}.svc.text .go{color:#fff}
+.svc .lines{list-style:none;padding:0;margin:4px 0;display:block}.svc .lines li{font:300 clamp(1.2rem,1.6vw,2rem)/1.2 var(--display);padding:8px 0;border-top:1px solid rgba(255,255,255,.24)}.svc .lines li:last-child{border-bottom:1px solid rgba(255,255,255,.24)}
 
 /* seo */
 .seo>div{background:var(--paper);border:var(--hair);border-radius:var(--r);padding:clamp(24px,2.6vw,48px);display:flex;flex-direction:column;gap:16px}
@@ -136,6 +144,8 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
   .scale>div{grid-template-columns:1fr;gap:2px}
   .hero h1{font-size:clamp(3rem,15vw,5rem)}
 }
+.bar .btn{white-space:nowrap}
+@media (max-width:480px){.hide-sm{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -143,9 +153,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="logo" href="#top" aria-label="Westwood Medical home"><img src="https://static.wixstatic.com/media/29760f_97e4d856a84b45b089f262195f6274c9~mv2.png" alt="Westwood Medical" width="135" height="44"></a>
+  <a class="logo" href="#top" aria-label="Westwood Medical home"><img class="li" src="assets/logo/icon.svg" alt="" width="372" height="157"><img class="lt" src="assets/logo/text.svg" alt="" width="372" height="123"></a>
   <nav aria-label="Main"><a href="#palette">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#pattern">Layout</a><a href="#motion">Motion</a><a href="#seo">SEO</a><a href="#content">Content</a></nav>
-  <a class="btn" href="#components">Book appointment</a>
+  <a class="btn" href="#components"><span>Book<span class="hide-sm"> appointment</span></span></a>
 </header>
 
 <main id="main">
@@ -153,7 +163,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
   <div>
     <span class="label">Westwood Medical Clinic · Richmond, BC</span>
     <h1>Care that <em>stays</em> with you.</h1>
-    <p class="lead">Comprehensive, compassionate family medicine, skin treatments and physiotherapy, all under one roof.</p>
+    <p class="lead">Comprehensive, compassionate family medicine, specialist care, skin treatments and physiotherapy, all under one roof.</p>
     <div class="btns"><a class="btn" href="#components">Book appointment</a><a class="btn alt" href="#content">Clinic details</a></div>
   </div>
   <figure>
@@ -211,7 +221,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
     <a class="btn alt" href="#components">Join the waitlist</a>
     <a class="btn soft" href="tel:+16043302095">Call 604-330-2095</a>
   </div>
-  <div class="grid c3" style="margin-top:clamp(28px,3vw,56px)">
+  <div class="grid c4" style="margin-top:clamp(28px,3vw,56px)">
+    <a class="svc text" href="#pattern">
+      <img class="mark" src="assets/logo/icon.svg" alt="" width="372" height="157" loading="lazy">
+      <div class="body"><span class="label">Specialists · Coming soon</span><h3>Specialist care, <em>close to home</em></h3><ul class="lines"><li>Internal medicine</li><li>Infectious diseases</li></ul><span class="go">Ask about specialist services →</span></div>
+    </a>
     <a class="svc" href="#pattern">
       <img src="https://static.wixstatic.com/media/11062b_65f9f2dab9c74d028bbf74a9ddff2ff9~mv2.jpeg/v1/fill/w_900,h_720,al_c,q_78,enc_auto/skin.jpg" alt="A smiling woman having a skin consultation" width="900" height="720" loading="lazy">
       <div class="body"><span class="label">Skin treatments</span><h3>Botox and <em>skin</em> care</h3><p>Anti-aging and cosmetic treatments with a free consultation.</p><span class="go">Learn more →</span></div>
@@ -239,7 +253,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
   <div class="sh"><span class="label">04 · Layout</span><h2>Spacious, <em>full-width</em></h2></div>
   <ul class="rules">
     <li><span class="label">Grid</span>Full-bleed with fluid side padding. 4 columns on large screens, 2 on tablet, 1 on phone. Gaps scale with the viewport.</li>
-    <li><span class="label">Home order</span>Hero with photo and phone, facts strip (location, hours, status), services, registration, contact.</li>
+    <li><span class="label">Home order</span>Hero with photo and phone, facts strip (location, hours, status), services (family medicine, specialists, skin, physio), registration, contact.</li>
+    <li><span class="label">Logo</span>Icon and wordmark are two SVG files placed side by side: icon height = 1, wordmark height = 0.78, gap = 0.08. Header height 34–54px. Never stretch, recolour or add effects. Tab icon is a separate square <code>favicon.svg</code>.</li>
+    <li><span class="label">Specialists</span>A fourth service line with a text-led deep green card instead of a photo, until real photography exists. It lists the specialties as plain lines and carries a “Coming soon” tag until services start.</li>
     <li><span class="label">Header</span>Sticky, translucent cream with blur. Logo, seven links, one Book button. Links scroll sideways on phones.</li>
     <li><span class="label">Spacing</span>Section gaps of 64px on phones up to 160px on large screens. Space is the main luxury cue.</li>
     <li><span class="label">Large screens</span>Hero headline reaches 12rem and photos fill the column, so wide monitors show scale instead of empty margins.</li>
@@ -261,7 +277,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
 
 <section class="sec" id="seo">
   <div class="sh"><span class="label">05 · SEO</span><h2>Built to be <em>found</em></h2></div>
-  <p class="intro" style="margin-top:0;margin-bottom:var(--gap)">Goal: rank first for local searches in Richmond, BC (“family doctor Richmond BC”, “walk-in clinic Cook Road”, “physiotherapy Richmond”, “Botox Richmond”) and win rich results. These apply to every page and design choice.</p>
+  <p class="intro" style="margin-top:0;margin-bottom:var(--gap)">Goal: rank first for local searches in Richmond, BC (“family doctor Richmond BC”, “walk-in clinic Cook Road”, “physiotherapy Richmond”, “Botox Richmond”, “internal medicine specialist Richmond BC”, “infectious disease specialist Richmond BC”) and win rich results. These apply to every page and design choice.</p>
   <div class="grid c2 seo">
     <div><span class="n">01</span><h3>Technical</h3><ul>
       <li>Static, server-rendered HTML. All content readable without JavaScript.</li>
@@ -290,16 +306,17 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
       <li>Keep Business Profile hours and closure dates in sync with the site.</li></ul></div>
     <div><span class="n">05</span><h3>Structured data</h3><ul>
       <li><code>MedicalClinic</code> (plus <code>LocalBusiness</code>) JSON-LD on every page.</li>
-      <li>Service pages: <code>MedicalBusiness</code>, <code>Physiotherapy</code>, <code>MedicalProcedure</code>.</li>
+      <li>Service pages: <code>MedicalBusiness</code>, <code>Physiotherapy</code>, <code>MedicalProcedure</code>. Infectious diseases can use <code>MedicalSpecialty</code> value <code>Infectious</code>; internal medicine has no schema.org value, so state it clearly in the page text.</li>
       <li><code>FAQPage</code> on policies and registration; <code>BreadcrumbList</code> on inner pages.</li>
       <li>Closures via <code>specialOpeningHoursSpecification</code>.</li>
       <li>Check each release in Google’s Rich Results Test.</li></ul></div>
     <div><span class="n">06</span><h3>Content</h3><ul>
-      <li>One page per service: family medicine, walk-in, skin and Botox, physiotherapy, careers, fees, policies, contact.</li>
+      <li>One page per service: family medicine, specialists (a hub plus one page each for internal medicine and infectious diseases), walk-in, skin and Botox, physiotherapy, careers, fees, policies, contact.</li>
       <li>500+ words of original plain-language copy per service page answering real patient questions.</li>
       <li>Fees and policies as HTML text and tables. Keep the registration form as a PDF download only.</li>
       <li>State clearly that new-patient intake is closed and waitlist-only, but keep the page indexed.</li>
       <li>Follow BC College of Physicians and Surgeons advertising rules: no testimonials, guarantees or unverifiable claims.</li>
+      <li>Only call a physician a “specialist” if they hold the recognised specialty certification, and confirm the wording against the College’s advertising standards. Decide whether a referral is needed before writing the copy.</li>
       <li>Show “last reviewed” dates on health content.</li></ul></div>
     <div><span class="n">07</span><h3>Sharing</h3><ul>
       <li>Open Graph and Twitter Card tags with a 1200×630 image: deep green field, cream Fraunces title.</li>
@@ -315,6 +332,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
     <tr><th>Page</th><th>URL</th><th>Primary keyword</th></tr>
     <tr><td>Home</td><td><code>/</code></td><td>family doctor Richmond BC</td></tr>
     <tr><td>Walk-in and appointments</td><td><code>/walk-in-clinic-richmond</code></td><td>walk-in clinic Richmond</td></tr>
+    <tr><td>Specialists</td><td><code>/specialists</code></td><td>specialist clinic Richmond BC</td></tr>
+    <tr><td>Internal medicine</td><td><code>/specialists/internal-medicine</code></td><td>internal medicine specialist Richmond BC</td></tr>
+    <tr><td>Infectious diseases</td><td><code>/specialists/infectious-diseases</code></td><td>infectious disease specialist Richmond BC</td></tr>
     <tr><td>Skin treatments</td><td><code>/skin-treatments</code></td><td>Botox Richmond BC</td></tr>
     <tr><td>Physiotherapy</td><td><code>/physiotherapy</code></td><td>physiotherapy Richmond BC</td></tr>
     <tr><td>New patient registration</td><td><code>/new-patients</code></td><td>new patient family doctor Richmond</td></tr>
@@ -340,7 +360,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;b
 &lt;/script&gt;</pre>
   <ul class="rules">
     <li><span class="label">Real headings</span>Never style a <code>div</code> as a heading.</li>
-    <li><span class="label">No text in images</span>Hero copy is live text. Only the logo is an image, with alt text.</li>
+    <li><span class="label">No text in images</span>Hero copy is live text. Only the logo is an image (two SVG files), and it carries an accessible name on its link.</li>
     <li><span class="label">Button labels</span>“Book an appointment”, never “click here”. Buttons are real <code>a</code> or <code>button</code> elements.</li>
     <li><span class="label">No interstitials</span>No pop-ups covering content on mobile.</li>
     <li><span class="label">Privacy</span>Analytics must be consent-friendly and never receive patient information.</li>
