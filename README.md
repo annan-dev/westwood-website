@@ -23,3 +23,8 @@ self-contained static HTML built on the Westwood Medical design system.
 - Rebuild after editing: `python3 tools/build_site.py`
 - Preview: `cd site && python3 -m http.server 8000`
 - Launch notes and the Wix redirect map: `site/REDIRECTS.md`
+
+### Saved versions
+
+- `site-v1` = commit `b48bed5` (the version before the December 4 content and styling revision).
+  To go back to it: `git checkout b48bed5 -- site tools && git commit -m "Restore site-v1"`.

@@ -57,7 +57,7 @@ FOOTER = [
                   ("services/specialists/infectious-diseases/", "Infectious diseases"), ("services/skin-treatments/", "Skin treatments"),
                   ("services/skin-treatments/#botox", "Botox and anti-aging"), ("services/skin-treatments/#cosmetic-fees", "Cosmetic procedure fees"),
                   ("services/physiotherapy/", "Physiotherapy")]),
-    ("About", [("about/", "About the clinic"), ("about/policies/", "Clinic policies"), ("about/pricing/", "Pricing"), ("about/pricing/#fees", "Uninsured services and fees"),
+    ("About", [("about/", "About the clinic"), ("about/policies/", "Clinic policies"), ("about/pricing/", "Pricing"), ("about/pricing/#fees", "Uninsured services and fees"), ("about/pricing/#physiotherapy", "Physiotherapy fees"),
                ("about/careers/", "Careers"), ("about/resources/", "General resources"), ("about/faq/", "FAQ")]),
     ("Policies", [("about/policies/#appointment-scheduling", "Appointment scheduling"), ("about/policies/#virtual-phone-appointments", "Virtual and phone appointments"),
                   ("about/policies/#late-missed-appointments", "Late and missed appointments"), ("about/policies/#medical-records", "Access to medical records"),
@@ -69,8 +69,9 @@ FOOTER = [
     ("Patients", [(AVA, "Book an appointment"), (WALKIN, "Book a walk-in visit"), (JANE, "Book physiotherapy"),
                   ("services/specialists/#referrals", "Specialist referrals"), ("about/faq/#booking", "Booking questions"),
                   ("about/faq/#cancellations", "Cancellations and fees"), ("new-patients/", "New patient registration")]),
-    ("Work with us", [("partnerships/", "Partnerships"), ("partnerships/#sponsor", "Sponsor a clinic event"), ("about/careers/", "Family physician jobs"),
-                      ("about/careers/#locums", "Locum opportunities"), ("contact/", "Contact and hours"), ("contact/#map", "Map and directions")]),
+    ("Work with us", [("partnerships/", "Partnerships"), ("partnerships/#sponsor", "Sponsor a clinic event"), ("about/careers/", "Careers"), ("about/careers/#family-physicians", "Family physician jobs"),
+                      ("about/careers/#locums", "Locum opportunities"), ("about/careers/#specialists", "Specialists"), ("about/careers/#nurses", "Nurses"),
+                      ("about/careers/#physiotherapists", "Physiotherapists"), ("about/careers/#allied-health", "Allied health"), ("contact/", "Contact and hours"), ("contact/#map", "Map and directions")]),
 ]
 
 CLINIC = {
@@ -255,7 +256,7 @@ def render(meta, body, names):
   <div class="top">
     <div>
       <span class="ww-label">Westwood Medical Clinic · Richmond, BC</span>
-      <p class="big-f">Comprehensive care, <em>under one roof.</em></p>
+      <p class="big-f">Comprehensive care, under one roof.</p>
     </div>
     <div class="btns"><a class="ww-btn light" href="{AVA}" target="_blank" rel="noopener">Book an appointment</a><a class="ww-btn ghost" href="{JANE}" target="_blank" rel="noopener">Book physiotherapy</a></div>
   </div>
