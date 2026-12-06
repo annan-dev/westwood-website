@@ -1,0 +1,88 @@
+/* Walk-in booking test page. Uses the tokens from site.css. */
+.bk-wrap{padding-bottom:var(--sec)}
+.bk-wrap h1{font-size:clamp(2.2rem,4.4vw,4rem);margin:18px 0 14px}
+.bk-lead{max-width:68ch;color:var(--muted)}
+.bk-lead a,.bk a:not(.ww-btn){color:var(--green);font-weight:500;text-underline-offset:3px}
+.bk{margin-top:clamp(24px,3vw,44px);background:var(--paper);border:1px solid var(--hair);border-radius:var(--radius-fluid);overflow:hidden}
+
+/* stepper */
+.bk-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--mist);border-bottom:1px solid var(--hair)}
+.bk-steps li{display:flex}
+.bk-steps button{flex:1;display:flex;align-items:center;gap:10px;padding:16px clamp(10px,1.6vw,22px);background:none;border:0;border-bottom:3px solid transparent;font:500 15px/1.25 var(--font-sans);color:var(--muted);text-align:left;cursor:pointer;min-height:44px}
+.bk-steps button:disabled{cursor:default}
+.bk-steps .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair-strong);font-size:14px;background:var(--paper)}
+.bk-steps .done button{color:var(--ink)}
+.bk-steps .done .num{background:var(--green);border-color:var(--green);color:#fff}
+.bk-steps .done button:hover{background:var(--sage)}
+.bk-steps [aria-current] {color:var(--deep);border-bottom-color:var(--green);background:var(--paper)}
+.bk-steps [aria-current] .num{background:var(--deep);border-color:var(--deep);color:#fff}
+
+.bk-panel{padding:clamp(20px,3vw,48px)}
+.bk-panel h2{font-size:clamp(1.6rem,2.4vw,2.4rem);margin-bottom:8px}
+.bk-panel h2:focus{outline:none}
+.bk-panel h3{font:500 14px/1.3 var(--font-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:28px 0 12px}
+.bk-sub{color:var(--muted);max-width:70ch}
+.bk-back{background:none;border:0;padding:0;margin-bottom:18px;font:500 15px/1 var(--font-sans);color:var(--green);cursor:pointer;min-height:32px}
+.bk-back:hover{text-decoration:underline}
+
+/* option cards */
+.bk-opts{display:grid;gap:12px;margin-top:22px}
+.bk-opt{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;width:100%;text-align:left;padding:18px 22px;background:var(--cream);border:1px solid var(--hair);border-radius:var(--radius-md);font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.bk-opt:hover{border-color:var(--green);background:var(--mist)}
+.bk-opt strong{font:400 clamp(1.15rem,1.5vw,1.45rem)/1.2 var(--font-display);letter-spacing:-.01em}
+.bk-opt small{grid-column:1;color:var(--muted);font-size:.9em;line-height:1.45}
+.bk-opt .go{grid-row:1/span 2;grid-column:2;color:var(--green);font-weight:500;white-space:nowrap}
+.bk-opt.any{background:var(--sage);border-color:transparent}
+
+/* date filter */
+.bk-filter{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:22px;padding:18px 22px;background:var(--sand);border-radius:var(--radius-md)}
+.bk-filter .ww-btn{border-radius:var(--radius-pill)}
+.bk-msg{margin-top:18px;padding:14px 18px;border-radius:var(--radius-md);background:var(--blush);color:var(--blush-ink);font-size:.95em}
+.bk-msg.info{background:var(--mist);color:var(--ink)}
+
+/* time slots */
+.bk-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.bk-slot{display:grid;gap:2px;text-align:left;padding:12px 16px;background:var(--cream);border:1px solid var(--hair);border-radius:var(--radius-md);font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.bk-slot:hover{border-color:var(--green);background:var(--mist)}
+.bk-slot b{font:400 1.25rem/1.2 var(--font-display)}
+.bk-slot span{font-size:.85em;color:var(--muted);line-height:1.35}
+
+/* summary + hold */
+.bk-sum{display:grid;gap:2px;padding:18px 22px;background:var(--deep);color:#fff;border-radius:var(--radius-md);margin-top:18px}
+.bk-sum .ww-label{color:var(--sage)}
+.bk-sum strong{font:400 clamp(1.2rem,1.7vw,1.6rem)/1.25 var(--font-display)}
+.bk-sum span{color:var(--on-deep)}
+.bk-hold{margin-top:12px;font-size:.95em}
+.bk-hold b{font-variant-numeric:tabular-nums}
+
+/* form */
+.bk-form{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:26px}
+.bk-f{grid-column:span 3;display:grid;gap:6px;min-width:0}
+.bk-f.w2{grid-column:span 2}.bk-f.w4{grid-column:span 4}.bk-f.w6{grid-column:1/-1}
+.bk-f label,.bk-filter label{font:500 14px/1.3 var(--font-sans);color:var(--ink);display:grid;gap:6px}
+.bk-f label i{font-style:normal;color:var(--clay)}
+.bk input,.bk select,.bk textarea{width:100%;font:400 16px/1.3 var(--font-sans);color:var(--ink);background:var(--paper);border:1px solid var(--hair-strong);border-radius:var(--radius-sm);padding:12px 14px;min-height:46px}
+.bk textarea{min-height:110px;resize:vertical}
+.bk input:focus-visible,.bk select:focus-visible,.bk textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:1px;border-color:var(--green)}
+.bk-filter input{width:auto}
+.bk-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.ww-btn[disabled]{background:var(--hair);border-color:transparent;color:var(--muted);cursor:not-allowed;transform:none}
+.bk-off{font-size:.9em;color:var(--muted);flex-basis:100%}
+
+/* confirmation */
+.bk-warn{margin-top:18px;padding:16px 20px;background:var(--blush);color:var(--blush-ink);border-radius:var(--radius-md);display:grid;gap:8px;font-size:.97em}
+.bk-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.bk details{margin-top:22px}
+.bk details summary{cursor:pointer;color:var(--muted);font-weight:500}
+.bk details p{margin-top:10px}
+
+@media (max-width:800px){
+  .bk-steps button{flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:12px;padding:12px 4px}
+  .bk-f,.bk-f.w2,.bk-f.w4{grid-column:1/-1}
+  .bk-opt{grid-template-columns:1fr}.bk-opt .go{grid-row:auto;grid-column:1}
+}
+@media (max-width:480px){
+  .bk-steps .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .bk-steps [aria-current] .lbl{position:static;width:auto;height:auto;clip-path:none}
+  .bk-slots{grid-template-columns:1fr 1fr}
+}

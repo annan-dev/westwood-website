@@ -1,0 +1,18 @@
+{"path": "book-test/", "name": "Booking test", "noindex": true,
+ "title": "Walk-in booking (test page) | Westwood Medical",
+ "desc": "Test version of the walk-in booking steps for Westwood Medical Clinic. No appointment is made from this page."}
+---
+<link rel="stylesheet" href="{{r}}css/booking.css">
+<section class="sec tight bk-wrap">
+  <span class="ww-badge">Test page · no appointment is made</span>
+  <h1>Book a <em>walk-in</em> visit</h1>
+  <p class="lead bk-lead">This page tries out the booking steps on our own site. Times shown are samples, nothing you type is sent or saved, and the final button is switched off. To book for real, use <a href="https://www.avaemr.ca/bookings/0805201d-8955-4e9c-b789-022bdd81a73e" target="_blank" rel="noopener">our online booking</a> or call <a href="tel:+16043302095">604-330-2095</a>.</p>
+
+  <div class="bk" id="booking">
+    <ol class="bk-steps" id="bk-steps" aria-label="Booking steps"></ol>
+    <div class="bk-panel" id="bk-panel" aria-live="polite">
+      <noscript><p>This booking test needs JavaScript. To book, use <a href="https://www.avaemr.ca/bookings/0805201d-8955-4e9c-b789-022bdd81a73e">our online booking</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+<script src="{{r}}js/booking.js" defer></script>

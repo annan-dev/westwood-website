@@ -201,7 +201,7 @@ def render(meta, body, names):
         hi = meta["hero_img"]
         preload_img = (f'<link rel="preload" as="image" type="image/webp" href="{r}images/{hi}-960.webp" '
                        f'imagesrcset="{r}images/{hi}-480.webp 480w, {r}images/{hi}-960.webp 960w" imagesizes="(max-width:1100px) 92vw, 38vw" fetchpriority="high">\n')
-    robots = "noindex, follow" if is404 else "index, follow, max-image-preview:large, max-snippet:-1"
+    robots = "noindex, follow" if is404 or meta.get("noindex") else "index, follow, max-image-preview:large, max-snippet:-1"
     canonical = "" if is404 else f'<link rel="canonical" href="{url}">\n'
     og_url = "" if is404 else f'<meta property="og:url" content="{url}">\n'
 
@@ -285,7 +285,8 @@ def main():
             dest = OUT / "404.html"
         else:
             dest = OUT / meta["path"] / "index.html"
-            urls.append((meta["path"], meta.get("priority", "0.7")))
+            if not meta.get("noindex"):      # test pages stay out of the sitemap
+                urls.append((meta["path"], meta.get("priority", "0.7")))
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(meta, body, names), encoding="utf-8")
     top = ["", "services/", "about/", "new-patients/", "partnerships/", "contact/"]
