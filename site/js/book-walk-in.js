@@ -37,7 +37,7 @@
     var prevOff = iso(new Date(y, m, 0)) < today;
     var h = '<div class="bk-cal-h"><button type="button" data-nav="-1" aria-label="Previous month"' + (prevOff ? ' disabled' : '') + '>‹</button><strong aria-live="polite">' +
       first.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' }) + '</strong><button type="button" data-nav="1" aria-label="Next month">›</button></div><div class="bk-cal-g">' +
-      ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(function (w) { return '<span aria-hidden="true">' + w + '</span>'; }).join('');
+      ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (w) { return '<span aria-hidden="true">' + w + '</span>'; }).join('');
     for (var i = 0; i < first.getDay(); i++) h += '<i></i>';
     for (var d = 1; d <= n; d++) {
       var s = y + '-' + pad(m + 1) + '-' + pad(d), ok = usable(s), c = 'bk-day';
@@ -47,14 +47,15 @@
       h += '<button type="button" class="' + c + '" data-day="' + s + '" tabindex="-1" aria-label="' + full(s) + (ok ? '' : ', not available') + '"' +
         (ok ? '' : ' aria-disabled="true"') + ((s === val[active]) ? ' aria-pressed="true"' : '') + '>' + d + '</button>';
     }
-    cal.innerHTML = h + '</div><p class="bk-cal-f">' + (active === 'start' ? 'Choose your start date.' : 'Choose your end date.') + ' The clinic is open Monday to Friday.</p>';
+    cal.innerHTML = h + '</div>';
     var t = cal.querySelector('[data-day="' + (focusDay || val[active]) + '"]') || cal.querySelector('.bk-day:not([aria-disabled])') || cal.querySelector('.bk-day');
     if (t) { t.tabIndex = 0; if (focusDay !== false) t.focus(); }
   }
   function show(field) {
     active = field; view = parse(val[field]); view.setDate(1);
     btn.start.setAttribute('aria-expanded', field === 'start'); btn.end.setAttribute('aria-expanded', field === 'end');
-    cal.className = 'bk-cal ' + field; cal.setAttribute('aria-label', field === 'start' ? 'Choose a start date' : 'Choose an end date');
+    btn[field].parentNode.appendChild(cal);          // sits under the field it belongs to
+ cal.setAttribute('aria-label', field === 'start' ? 'Choose a start date' : 'Choose an end date');
     cal.hidden = false; draw();
   }
   function hide(focus) {
