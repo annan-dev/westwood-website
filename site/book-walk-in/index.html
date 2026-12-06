@@ -51,21 +51,14 @@
 <section class="sec tight bk-wrap">
   <span class="ww-badge">Test page</span>
   <h1>Book a <em>walk-in</em> visit</h1>
-  <p class="lead bk-lead">Choose the dates you can come in. We will take you straight to the open times in our online booking, where you pick a time and enter your details.</p>
+  <p class="lead bk-lead">Choose the dates you can come in. We will take you straight to the open times with any available physician, where you pick a time and enter your details.</p>
 
   <div class="bk bk-quick">
     <form class="bk-panel" id="bk-quick" novalidate>
       <div class="bk-form">
-        <div class="bk-f"><label><span>Start date</span><input type="date" name="start" required></label></div>
-        <div class="bk-f"><label><span>End date</span><input type="date" name="end" required></label></div>
-        <div class="bk-f w6"><label><span>Physician</span><select name="provider">
-          <option value="">Any available physician</option>
-          <option value="8225">Dr. Drkulec</option>
-          <option value="8226">Dr. Bhatty</option>
-          <option value="8259">Dr. Pan</option>
-          <option value="9909">Dr. Meng</option>
-          <option value="9910">Dr. Teo-Fortin</option>
-        </select></label></div>
+        <div class="bk-f bk-date"><span class="bk-date-l" id="bk-start-l">Start date</span><button type="button" class="bk-date-b" data-field="start" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="bk-start-l bk-start-v"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span id="bk-start-v">Choose a date</span></button></div>
+        <div class="bk-f bk-date"><span class="bk-date-l" id="bk-end-l">End date</span><button type="button" class="bk-date-b" data-field="end" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="bk-end-l bk-end-v"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span id="bk-end-v">Choose a date</span></button></div>
+        <div class="bk-cal" id="bk-cal" role="dialog" aria-label="Choose a date" hidden></div>
         <p class="bk-msg w6" id="bk-quick-msg" role="status" hidden></p>
         <div class="bk-actions">
           <a class="ww-btn" id="bk-quick-go" href="https://www.avaemr.ca/bookings/0805201d-8955-4e9c-b789-022bdd81a73e" target="_blank" rel="noopener">See available times →</a>
