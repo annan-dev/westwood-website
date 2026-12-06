@@ -1,0 +1,34 @@
+{"path": "book-walk-in/", "name": "Book a walk-in visit", "noindex": true,
+ "title": "Book a walk-in visit (test page) | Westwood Medical",
+ "desc": "Choose your dates and go straight to the available walk-in appointment times at Westwood Medical Clinic in Richmond, BC."}
+---
+<link rel="stylesheet" href="{{r}}css/booking.css">
+<section class="sec tight bk-wrap">
+  <span class="ww-badge">Test page</span>
+  <h1>Book a <em>walk-in</em> visit</h1>
+  <p class="lead bk-lead">Choose the dates you can come in. We will take you straight to the open times in our online booking, where you pick a time and enter your details.</p>
+
+  <div class="bk bk-quick">
+    <form class="bk-panel" id="bk-quick" novalidate>
+      <div class="bk-form">
+        <div class="bk-f"><label><span>Start date</span><input type="date" name="start" required></label></div>
+        <div class="bk-f"><label><span>End date</span><input type="date" name="end" required></label></div>
+        <div class="bk-f w6"><label><span>Physician</span><select name="provider">
+          <option value="">Any available physician</option>
+          <option value="8225">Dr. Drkulec</option>
+          <option value="8226">Dr. Bhatty</option>
+          <option value="8259">Dr. Pan</option>
+          <option value="9909">Dr. Meng</option>
+          <option value="9910">Dr. Teo-Fortin</option>
+        </select></label></div>
+        <p class="bk-msg w6" id="bk-quick-msg" role="status" hidden></p>
+        <div class="bk-actions">
+          <a class="ww-btn" id="bk-quick-go" href="https://www.avaemr.ca/bookings/0805201d-8955-4e9c-b789-022bdd81a73e" target="_blank" rel="noopener">See available times →</a>
+          <p class="bk-off">Opens our online booking in a new tab. Your appointment is not booked until you submit your details there.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+  <p class="bk-sub" style="margin-top:22px">This is an added, walk-in appointment and does not guarantee a family physician. Prefer to call? 604-330-2095.</p>
+</section>
+<script src="{{r}}js/book-walk-in.js" defer></script>

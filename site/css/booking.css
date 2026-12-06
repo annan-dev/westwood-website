@@ -86,3 +86,9 @@
   .bk-steps [aria-current] .lbl{position:static;width:auto;height:auto;clip-path:none}
   .bk-slots{grid-template-columns:1fr 1fr}
 }
+
+/* quick booking page: dates, then straight to the open times */
+.bk-quick{max-width:760px}
+.bk-quick .bk-form{margin-top:0}
+.bk-msg.w6{grid-column:1/-1;margin-top:0}
+.bk-msg[hidden]{display:none}
