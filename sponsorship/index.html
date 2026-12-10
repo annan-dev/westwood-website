@@ -104,11 +104,11 @@ td.n{color:var(--hair-strong)}
 tr.price th,tr.price td{font-weight:500;color:var(--ink)}
 td.w{white-space:normal;color:var(--muted)}
 .note{margin-top:14px;color:var(--muted);font-size:15px}
-.addon{margin-top:14px;border:1px solid var(--hair);border-radius:var(--radius-md);background:#ffffff9e;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
-.addon > div{display:grid;gap:3px}
-.addon strong{font-weight:500}
-.addon .muted{font-size:15px;line-height:1.4}
-.addon .amt{font-weight:500;white-space:nowrap}
+.addh{margin:22px 0 10px}
+.addons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.addons li{border:1px solid var(--hair);border-radius:var(--radius-md);background:#ffffff9e;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.addons strong{font-weight:500}
+.addons .muted{font-size:15px;line-height:1.4}
 
 .cta{background:var(--deep);color:var(--on-deep);border-radius:var(--radius-lg);padding:clamp(24px,3vw,36px);display:grid;gap:14px}
 .cta .ww-label{color:var(--sage)}
@@ -122,6 +122,9 @@ td.w{white-space:normal;color:var(--muted)}
   .page{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
   .cover{aspect-ratio:16/10}
+}
+@media (max-width:640px){
+  .addons{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .flow li{grid-template-columns:4.4rem 1fr}
@@ -170,8 +173,10 @@ td.w{white-space:normal;color:var(--muted)}
   table{min-width:0;font-size:7.9pt}
   th,td{padding:2pt 7pt}
   thead th{font-size:6.2pt}
-  .addon{margin-top:5pt;padding:5pt 8pt}
-  .addon .muted{font-size:7.6pt}
+  .addh{margin:5pt 0 3pt}
+  .addons{gap:4pt}
+  .addons li{padding:4pt 7pt;gap:1pt}
+  .addons .muted{font-size:7.4pt}
   .note{margin-top:3pt;font-size:7.4pt}
   .cta{display:none}
   .meta .ct a{font-size:7.2pt;color:var(--ink);text-decoration:none}
@@ -264,10 +269,12 @@ td.w{white-space:normal;color:var(--muted)}
       </tbody>
     </table>
   </div>
-  <div class="addon">
-    <div><span class="ww-label">Add-on</span><strong>Learners&rsquo; table</strong><span class="muted">The table for residents and medical students carries your name and your materials.</span></div>
-    <span class="amt">$1,000</span>
-  </div>
+  <span class="ww-label addh">Add-ons · $1,000 each</span>
+  <ul class="addons">
+    <li><strong>Learners&rsquo; table</strong><span class="muted">The table for residents and medical students carries your name and your materials.</span></li>
+    <li><strong>Photo backdrop</strong><span class="muted">Your logo beside ours on the backdrop where guests take photos.</span></li>
+    <li><strong>Badges and lanyards</strong><span class="muted">Your logo on the name badge and lanyard every guest wears.</span></li>
+  </ul>
 </section>
 
 <section class="cta" id="contact">
